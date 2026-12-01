@@ -1,0 +1,19 @@
+{
+    "name": "Nucleus.Integrations.DissonanceVoice.Samples.QuickStart.Editor",
+    "rootNamespace": "Nucleus.Integrations.DissonanceVoice.Samples.QuickStart.Editor",
+    "references": [
+        "Nucleus.Integrations.DissonanceVoice.Samples.QuickStart",
+        "Nucleus.Integrations.Unity.Editor"
+    ],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "NUCLEUS_DISSONANCE"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

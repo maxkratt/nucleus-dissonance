@@ -1,0 +1,27 @@
+{
+    "name": "Nucleus.Integrations.DissonanceVoice.Tests",
+    "rootNamespace": "Nucleus.Integrations.DissonanceVoice.Tests",
+    "references": [
+        "Nucleus.Integrations.DissonanceVoice",
+        "Nucleus.Integrations.Unity",
+        "DissonanceVoip",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "Nucleus.dll",
+        "CodeBoost.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "NUCLEUS_DISSONANCE",
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

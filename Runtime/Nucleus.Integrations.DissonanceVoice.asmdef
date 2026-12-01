@@ -1,0 +1,19 @@
+{
+    "name": "Nucleus.Integrations.DissonanceVoice",
+    "rootNamespace": "Nucleus.Integrations.DissonanceVoice",
+    "references": [
+        "Nucleus.Integrations.Unity",
+        "DissonanceVoip"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "NUCLEUS_DISSONANCE"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

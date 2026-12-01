@@ -6,3 +6,4 @@
 - `NucleusDissonancePlayer`: replicates each player's Dissonance name and gives Dissonance the player object's position for 3D voice.
 - An editor script manages the `NUCLEUS_DISSONANCE` define, so the package compiles to nothing until Dissonance is imported.
 - Quick Start sample: host, server or join, move a capsule, and talk in a global room.
+- Ships as a UPM package by git URL, and as a `.unitypackage` that installs to `Assets/Dissonance/Integrations/Nucleus`, built by `Tools~/Export-UnityPackage.ps1`.

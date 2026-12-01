@@ -7,7 +7,7 @@ description: Covers voice chat in Nucleus games through Dissonance Voice Chat an
 
 Messages, channels and handlers in general belong to **nucleus-messaging-and-rpcs**; replicated members to **nucleus-state-replication**. This skill covers the Dissonance integration.
 
-Confirm any API against the package source (`Packages/com.maxkratt.nucleus.dissonance/Runtime/`, or `Library/PackageCache/` when installed by git URL) and Dissonance's own source (`Assets/Plugins/Dissonance/`) before using it.
+Confirm any API against the package source (`Packages/com.maxkratt.nucleus.dissonance/Runtime/`, `Library/PackageCache/` when installed by git URL, or `Assets/Dissonance/Integrations/Nucleus/` when imported from the `.unitypackage`) and Dissonance's own source (`Assets/Plugins/Dissonance/`) before using it.
 
 ## Setup
 

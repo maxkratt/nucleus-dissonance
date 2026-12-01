@@ -10,12 +10,16 @@ A [Dissonance Voice Chat](https://assetstore.unity.com/packages/tools/audio/diss
 
 ## Install
 
-1. Import [Nucleus](https://nucleus-networking.com/) and Dissonance Voice Chat.
-2. In the Package Manager, **+ > Install package from git URL**, add this package:
-   ```
-   https://github.com/maxkratt/nucleus-dissonance.git
-   ```
-   Append `#v0.x.y` to the URL for a specific version.
+Import [Nucleus](https://nucleus-networking.com/) and Dissonance Voice Chat first, then either:
+
+- In the Package Manager, **+ > Install package from git URL**, add this package:
+  ```
+  https://github.com/maxkratt/nucleus-dissonance.git
+  ```
+  Append `#v0.x.y` to the URL for a specific version. The Quick Start sample is in the package's Samples tab.
+- Or download `Nucleus-Dissonance-<version>.unitypackage` from [Releases](https://github.com/maxkratt/nucleus-dissonance/releases) and import it. It installs to `Assets/Dissonance/Integrations/Nucleus`, where Dissonance's integration window finds it. The Quick Start sample is in its `Demo` folder. The tests and the agent skill are left out.
+
+Don't install both, since they share asset GUIDs and assembly names.
 
 The package compiles to nothing until Dissonance is imported. An editor script adds the `NUCLEUS_DISSONANCE` scripting define when it finds the `DissonanceVoip` assembly and removes it when the assembly is gone, and all the other code needs that define.
 

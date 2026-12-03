@@ -1,0 +1,24 @@
+{
+    "name": "Nucleus.Integrations.DissonanceVoice.Samples.Demo.Editor",
+    "rootNamespace": "Nucleus.Integrations.DissonanceVoice.Samples.Demo.Editor",
+    "references": [
+        "Nucleus.Integrations.DissonanceVoice.Samples.Demo",
+        "Nucleus.Integrations.Unity.Editor",
+        "DissonanceVoip",
+        "DissonanceVoipEditor",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "NUCLEUS_DISSONANCE"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

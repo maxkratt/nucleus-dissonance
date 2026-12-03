@@ -28,6 +28,17 @@ namespace Nucleus.Integrations.DissonanceVoice
     /// </remarks>
     public sealed class NucleusDissonancePlayer : NucleusBehaviour<NucleusDissonancePlayerComponent>, IDissonancePlayer
     {
+        /// <summary>
+        /// Raised after <see cref="PlayerId"/> changed: when tracking starts, moves to a new id, or stops.
+        /// </summary>
+        public event PlayerIdChangedHandler PlayerIdChanged;
+
+        /// <summary>
+        /// The handler for <see cref="PlayerIdChanged"/>.
+        /// </summary>
+        /// <param name="nucleusDissonancePlayer">The player whose id changed.</param>
+        public delegate void PlayerIdChangedHandler(NucleusDissonancePlayer nucleusDissonancePlayer);
+
         /// <inheritdoc/>
         public string PlayerId => _trackedPlayerId;
 
@@ -169,6 +180,8 @@ namespace Nucleus.Integrations.DissonanceVoice
 
             _trackedPlayerId = playerId;
             _comms.TrackPlayerPosition(this);
+
+            PlayerIdChanged?.Invoke(this);
         }
 
         /// <summary>
@@ -190,6 +203,8 @@ namespace Nucleus.Integrations.DissonanceVoice
                 _comms.StopTracking(this);
 
             _trackedPlayerId = null;
+
+            PlayerIdChanged?.Invoke(this);
         }
 
         /// <summary>

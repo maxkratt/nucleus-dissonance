@@ -8,8 +8,8 @@ Packs the files git tracks, as they are in the working tree, without needing the
 The archive has one folder per asset GUID, holding asset, asset.meta and pathname. GUIDs are kept, so the demo's references
 still resolve.
 
-Runtime goes to the integration's root. Editor and Installer keep their names, and the Quick Start sample
-becomes Demo. README.txt and dissonance-integration-metadata.json come from Tools~/UnityPackage. Tests, Skills~, package.json and README.md are left out.
+Runtime goes to the integration's root. Editor, Installer and Demo keep their names. README.txt and
+dissonance-integration-metadata.json come from Tools~/UnityPackage. Tests, Skills~, package.json and README.md are left out.
 
 .PARAMETER OutputPath
 Where to write the archive. Defaults to Builds/Nucleus-Dissonance-<version>.unitypackage in the Unity project that holds
@@ -39,8 +39,8 @@ function Get-DestinationPath([string]$sourcePath)
         '^Runtime$' { return $destinationRoot }
         '^Runtime/(.+)$' { return "$destinationRoot/$($Matches[1])" }
         '^(Editor|Installer)(/.+)?$' { return "$destinationRoot/$sourcePath" }
-        '^Samples~/QuickStart$' { return "$destinationRoot/Demo" }
-        '^Samples~/QuickStart/(.+)$' { return "$destinationRoot/Demo/$($Matches[1])" }
+        '^Samples~/Demo$' { return "$destinationRoot/Demo" }
+        '^Samples~/Demo/(.+)$' { return "$destinationRoot/Demo/$($Matches[1])" }
         '^(CHANGELOG|LICENSE)\.md$' { return "$destinationRoot/$sourcePath" }
         '^Tools~/UnityPackage/(.+)$' { return "$destinationRoot/$($Matches[1])" }
     }

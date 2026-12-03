@@ -12,8 +12,8 @@ Full documentation: https://github.com/maxkratt/nucleus-dissonance
 Setup
 =====
 
-1. In the scene that starts the session, the one with the UnityCoreManager, add a GameObject with DissonanceComms and
-   NucleusCommsNetwork. It has to exist before any player spawns. Add Dissonance's VoiceBroadcastTrigger and
+1. Drag the DissonanceSetup prefab (DissonanceComms + NucleusCommsNetwork) into the scene that starts the session, the
+   one with the UnityCoreManager. It has to exist before any player spawns. Add Dissonance's VoiceBroadcastTrigger and
    VoiceReceiptTrigger to it, both set to a room such as "Global".
 2. For positional audio or proximity chat, add NucleusDissonancePlayer to your player prefab, next to its
    NetworkSystemObject. The voice plays from its Tracking Transform, which defaults to the object's own
@@ -28,11 +28,17 @@ and removes it when it is not. All the other code needs that define, so you can 
 Demo
 ====
 
-The scene is Demo/Scenes/DissonanceQuickStart. Before the first run, open Tools > Nucleus and rebuild the Network Prefab
-Collection on its Build tab. Host, run a server or join an address, move a capsule with WASD, and talk in a global room
-with 3D playback. The demo needs the Input System package and the Universal Render Pipeline.
+Both scenes are in Demo/Scenes. Before the first run, open Tools > Nucleus and rebuild the Network Prefab Collection on
+its Build tab. Then start a host in one instance and join from another (a build or a second editor). The panel in the
+top left has the Host, Join and Server buttons and lists the players, with a dot that lights while they speak. You won't
+hear yourself. The demos need the Input System package and the Universal Render Pipeline.
 
-Demo/README.md has the steps for testing with one editor and with two peers.
+- Nucleus Players Demo: a player per connection on a tiled floor. Walk with WASD. Hold V to talk to everyone, or tick
+  the box in the bottom left to make that voice activated. Players within 6 units hear you, and Rooms A and B carry
+  voice to anyone standing in the same room. Press Y, U or I to type to everyone, Room A or Room B.
+- Nucleus Basic Demo: one global room with no player objects. Voice activated.
+
+Demo/README.md has more detail.
 
 
 Notes

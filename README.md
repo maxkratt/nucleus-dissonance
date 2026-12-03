@@ -16,8 +16,8 @@ Import [Nucleus](https://nucleus-networking.com/) and Dissonance Voice Chat firs
   ```
   https://github.com/maxkratt/nucleus-dissonance.git
   ```
-  Append `#v0.x.y` to the URL for a specific version. The Quick Start sample is in the package's Samples tab.
-- Or download `Nucleus-Dissonance-<version>.unitypackage` from [Releases](https://github.com/maxkratt/nucleus-dissonance/releases) and import it. It installs to `Assets/Dissonance/Integrations/Nucleus`, where Dissonance's integration window finds it. The Quick Start sample is in its `Demo` folder. The tests and the agent skill are left out.
+  Append `#v0.x.y` to the URL for a specific version. The Demo sample is in the package's Samples tab.
+- Or download `Nucleus-Dissonance-<version>.unitypackage` from [Releases](https://github.com/maxkratt/nucleus-dissonance/releases) and import it. It installs to `Assets/Dissonance/Integrations/Nucleus`, where Dissonance's integration window finds it. The demo is in its `Demo` folder. The tests and the agent skill are left out.
 
 Don't install both, since they share asset GUIDs and assembly names.
 
@@ -25,8 +25,8 @@ The package compiles to nothing until Dissonance is imported. An editor script a
 
 ## Quick start
 
-1. In the scene that starts the session, the one with the `UnityCoreManager`, add a GameObject with `DissonanceComms` and `NucleusCommsNetwork`. It has to exist before any player spawns. Add Dissonance's `VoiceBroadcastTrigger` and `VoiceReceiptTrigger` to it, both set to a room such as `Global`.
-2. On the player prefab, beside its `NetworkSystemObject`, add `NucleusDissonancePlayer`. The voice plays from its Tracking Transform, which defaults to the object's own transform.
+1. Add the `DissonanceSetup` prefab (a `DissonanceComms` with a `NucleusCommsNetwork`) to the scene that starts the session, the one with the `UnityCoreManager`. It has to exist before any player spawns. Add Dissonance's `VoiceBroadcastTrigger` and `VoiceReceiptTrigger` to it, both set to a room such as `Global`.
+2. On the player prefab, beside its `NetworkSystemObject`, add `NucleusDissonancePlayer`. The voice plays from its Tracking Transform, which defaults to the object's own transform. For name tags, use its `PlayerIdChanged` event, which fires when tracking starts, stops or moves to a new name.
 3. Start the session as usual (`StartHostAsync`, `StartServerAsync`, `StartClientAsync`). Dissonance follows it.
 
 Turn on **Run In Background** in Project Settings > Player, or Dissonance logs an error and a peer that loses focus stops sending.
@@ -44,11 +44,11 @@ Turn on **Run In Background** in Project Settings > Player, or Dissonance logs a
 - A remote player outside a client's interest has no object on that client, so proximity rooms cannot place its voice. Global rooms are not affected.
 - The server accepts any player name from 1 to 64 characters that a client writes to its own player object; it does not check it against the name Dissonance recorded for that connection.
 - Nucleus has no flood cap for messages, so a hostile client can send voice packets as fast as its link allows, and the server relays them.
-- Dissonance's push to talk reads the legacy input manager, which throws in a project set to the Input System only. To use other input, subclass `VoiceBroadcastTrigger` and override `IsUserActivated`.
+- Dissonance's push to talk reads the legacy input manager, which throws in a project set to the Input System only. To use other input, subclass `VoiceBroadcastTrigger` and override `IsUserActivated`. The demo's `NucleusDemoPushToTalkTrigger` is an example.
 
 ## Demo
 
-The Quick Start sample has one scene. Host, run a server or join an address, move a capsule, and talk in a global room with 3D playback. It needs Dissonance and the Universal Render Pipeline.
+The sample has two scenes. Nucleus Players Demo spawns a player per connection and has push to talk to everyone, proximity chat, two voice rooms on the floor, name tags and text chat. Nucleus Basic Demo is one global room with no player objects. Both need Dissonance, the Input System and the Universal Render Pipeline.
 
 ## License
 

@@ -1,7 +1,7 @@
 {
   "name": "com.maxkratt.nucleus.dissonance",
   "displayName": "Nucleus Dissonance",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "unity": "6000.5",
   "description": "Dissonance Voice Chat network integration for the Nucleus netcode engine. Voice is sent as Nucleus messages over the session's own transport. Requires Nucleus 0.6.0 or later in Assets/Nucleus and Dissonance Voice Chat 9.0.9 or later from the Unity Asset Store.",
   "license": "MIT",
@@ -22,9 +22,9 @@
   },
   "samples": [
     {
-      "displayName": "Quick Start",
-      "description": "Host, run a server or join, move a capsule and talk in a global room with 3D playback. Needs Dissonance, the Universal Render Pipeline and the Input System.",
-      "path": "Samples~/QuickStart"
+      "displayName": "Demo",
+      "description": "A players scene with push to talk, proximity chat, two voice rooms, name tags and text chat, and a basic scene with one global room. Needs Dissonance, the Universal Render Pipeline and the Input System.",
+      "path": "Samples~/Demo"
     }
   ]
 }

@@ -7,8 +7,10 @@ Two voice chat scenes. One peer hosts or runs a server and the others join by ad
   - Players within 6 units hear you through Dissonance's proximity chat, which is voice activated.
   - Rooms A and B carry voice to anyone standing in the same room.
   - Press **Y**, **U** or **I** to type to everyone, Room A or Room B; Enter sends and Esc cancels.
-  - Your own player is blue and the others are red. Each has its Dissonance name above it, and its head lights while it speaks.
+  - Your own player is blue and the others are red. Each has its Dissonance name above it, with a speaker icon while it speaks.
 - Nucleus Basic Demo: everyone is in the `Global` room, voice activated, with no player objects. Press **Y** to type to everyone.
+
+The speaker icon is CC0 (public domain).
 
 ## Requirements
 
@@ -29,13 +31,13 @@ Two voice chat scenes. One peer hosts or runs a server and the others join by ad
 
 1. Make a Windows build with the demo scene first in the build list, and keep the editor open beside it. Wear headphones on both.
 2. In one, press **Host**. In the other, keep `127.0.0.1` and the port (the Synapse default, 7777) and press **Join**.
-3. Hold V and speak in one peer. The other hears it, and both screens show the dot and the lit head. To talk without V, walk the two players close together or into the same room.
+3. Hold V and speak in one peer. The other hears it, and both screens show the dot and the speaker icon. To talk without V, walk the two players close together or into the same room.
 4. Press **Leave** or **Stop** to end the session. **Server** runs a server with no player of its own, which relays voice between the clients.
 
 ## Scripts and components
 
 - `NucleusCommsNetwork` sets the Dissonance mode from the Nucleus roles. The panel shows both.
-- `NucleusDissonancePlayer` publishes the Dissonance name and gives Dissonance the head's position. `NucleusDemoNameTag` follows its `PlayerIdChanged` event.
+- `NucleusDissonancePlayer` publishes the Dissonance name and gives Dissonance the position of the player's `Head` child. `NucleusDemoNameTag` follows its `PlayerIdChanged` event.
 - Rooms A and B are Dissonance's own `VoiceBroadcastTrigger` and `VoiceReceiptTrigger` with **Use Collider Trigger**, on a trigger box with a kinematic rigidbody. They detect the local player's capsule collider, which has to be on the same object as its `NucleusDissonancePlayer`.
 - `NucleusDemoPushToTalkTrigger` is a `VoiceBroadcastTrigger` whose push to talk reads a key through the Input System. Dissonance's own push to talk reads the legacy input manager, which throws when the project uses the Input System only.
 - `NucleusDemoTextChat` sends with `DissonanceComms.Text`, over the same Nucleus messages as voice.

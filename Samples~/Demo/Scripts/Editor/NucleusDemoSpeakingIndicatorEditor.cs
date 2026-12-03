@@ -7,7 +7,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo.Editor
     /// Draws the inspector of <see cref="NucleusDemoSpeakingIndicator"/>.
     /// </summary>
     [CustomEditor(typeof(NucleusDemoSpeakingIndicator))]
-    public class SpeakingIndicatorEditor : UnityEditor.Editor
+    public class NucleusDemoSpeakingIndicatorEditor : UnityEditor.Editor
     {
         /// <inheritdoc/>
         public override void OnInspectorGUI()
@@ -18,8 +18,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo.Editor
 
             serializedObject.Update();
             EditorGUILayout.PropertyField(serializedObject.FindProperty("_player"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("_indicatorRenderer"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("_speakingColor"));
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("_speakingIcon"));
             serializedObject.ApplyModifiedProperties();
         }
     }

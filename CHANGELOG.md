@@ -4,7 +4,7 @@
 - `NucleusDissonancePlayer.PlayerIdChanged`: raised when the player starts being tracked, moves to a new id, or stops.
 - `DissonanceSetup` prefab: a `DissonanceComms` with a `NucleusCommsNetwork`, ready to drop into the scene that starts the session.
 - The Quick Start sample is replaced by the Demo sample, in two scenes built from Unity primitives and built-in UI:
-  - Nucleus Players Demo: push to talk to everyone on V (through the Input System) or voice activated, proximity chat, voice rooms A and B on the floor, name tags, speaking lights, and text chat to Global, Room A or Room B.
+  - Nucleus Players Demo: push to talk to everyone on V (through the Input System) or voice activated, proximity chat, voice rooms A and B on the floor, name tags with a speaking icon, and text chat to Global, Room A or Room B.
   - Nucleus Basic Demo: one global room with no player objects.
 
 ## Nucleus Dissonance 0.1.0

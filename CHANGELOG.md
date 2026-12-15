@@ -1,5 +1,11 @@
 # Changelog
 
+## Nucleus Dissonance 0.3.0
+- `NucleusPushToTalkTrigger`: push to talk with an Input System key, ignored while a uGUI or TextMesh Pro text field has focus. It was the demo's `NucleusDemoPushToTalkTrigger`.
+- `NucleusCommsNetwork`: the server drops a client's packets past 200 a second (`MaximumPacketsPerSecond`, 0 for no limit) and any packet over 1024 bytes.
+- `NucleusDissonancePlayer`: the server writes the name each client joined the voice session with, where the client used to write it itself. `NucleusDissonancePlayerComponent.MaximumPlayerIdLength` is removed.
+- All peers need the same version.
+
 ## Nucleus Dissonance 0.2.2
 - Nucleus Players Demo: corrected the proximity chat labels. At the demo's range of 6, a voice can carry up to about 24 units.
 

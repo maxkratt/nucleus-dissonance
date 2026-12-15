@@ -13,13 +13,13 @@ namespace Nucleus.Integrations.DissonanceVoice
     /// </summary>
     /// <remarks>
     /// <para>
-    /// Add it to the player prefab beside a <see cref="NetworkSystemObject"/>. The controlling client publishes its Dissonance name through
-    /// <see cref="NucleusDissonancePlayerComponent.PlayerId"/>, and every client that observes the object tracks it under that name.
+    /// Add it to the player prefab beside a <see cref="NetworkSystemObject"/>. The server writes the name the controlling client joined the
+    /// voice session with into <see cref="NucleusDissonancePlayerComponent.PlayerId"/>, and every client that observes the object tracks it under that name.
     /// A dedicated server holds no client role and never tracks.
     /// </para>
     /// <para>
-    /// A remote player outside a client's interest range has no object on that client, so proximity rooms cannot place it. Global rooms are
-    /// not affected.
+    /// A remote player outside a client's interest range has no object on that client, so its positional voice plays there at full
+    /// volume with no direction. Keep the interest range larger than the reach of proximity chat. Global rooms are not affected.
     /// </para>
     /// <para>
     /// The <see cref="NucleusCommsNetwork"/> of the session has to exist before players spawn, so keep it in the scene that starts the session.
@@ -71,9 +71,13 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// </remarks>
         private string _trackedPlayerId;
         /// <summary>
-        /// The comms this object publishes to and is tracked by, or null outside this peer's client role.
+        /// The comms this object is tracked by, or null outside this peer's client role.
         /// </summary>
         private DissonanceComms _comms;
+        /// <summary>
+        /// The comms network whose player names this object follows, or null outside this peer's server role.
+        /// </summary>
+        private NucleusCommsNetwork _serverNetwork;
 
         /// <summary>
         /// The transform whose position and rotation place the voice.
@@ -95,28 +99,37 @@ namespace Nucleus.Integrations.DissonanceVoice
         protected override void OnSystemLinked() => Component.MembersChanged += OnComponentMembersChanged;
 
         /// <inheritdoc/>
-        /// <remarks>A pooled object can unlink without <see cref="OnClientStopped"/> being called first, so the comms is released here too.</remarks>
+        /// <remarks>A pooled object can unlink without <see cref="OnClientStopped"/> being called first, so both roles are released here too.</remarks>
         protected override void OnSystemUnlinked()
         {
+            ReleaseServerNetwork();
             ReleaseComms();
 
             Component.MembersChanged -= OnComponentMembersChanged;
         }
 
         /// <inheritdoc/>
+        protected override void OnServerStarted()
+        {
+            if (!TryGetNetwork(out NucleusCommsNetwork nucleusCommsNetwork))
+                return;
+
+            _serverNetwork = nucleusCommsNetwork;
+            _serverNetwork.PlayerNamesChanged += ApplyPlayerName;
+
+            ApplyPlayerName();
+        }
+
+        /// <inheritdoc/>
+        protected override void OnServerStopped() => ReleaseServerNetwork();
+
+        /// <inheritdoc/>
         protected override void OnClientStarted()
         {
-            if (!NucleusCommsNetwork.TryGet(CoreManager, out NucleusCommsNetwork nucleusCommsNetwork))
-            {
-                Debug.LogError($"[{nameof(NucleusDissonancePlayer)}] on [{name}] found no [{nameof(NucleusCommsNetwork)}] for its session; this player will not be tracked.");
-
+            if (!TryGetNetwork(out NucleusCommsNetwork nucleusCommsNetwork))
                 return;
-            }
 
             _comms = nucleusCommsNetwork.Comms;
-
-            if (IsController(ControllerType.Client))
-                BeginPublishingPlayerName();
 
             StartTracking();
         }
@@ -125,33 +138,48 @@ namespace Nucleus.Integrations.DissonanceVoice
         protected override void OnClientStopped() => ReleaseComms();
 
         /// <inheritdoc/>
-        /// <remarks>Control can reach this client after the object spawned, so the name is published from here too.</remarks>
-        protected override void OnControllerChanged(Connection previousControllerConnection, Connection currentControllerConnection)
+        protected override void OnControllerChanged(Connection previousControllerConnection, Connection currentControllerConnection) => ApplyPlayerName();
+
+        /// <summary>
+        /// Finds the comms network of this object's session, and logs an error when there is none.
+        /// </summary>
+        /// <param name="nucleusCommsNetwork">The comms network when found.</param>
+        /// <returns>True when the session has a comms network.</returns>
+        private bool TryGetNetwork(out NucleusCommsNetwork nucleusCommsNetwork)
         {
-            if (_comms is not null && IsController(ControllerType.Client))
-                BeginPublishingPlayerName();
+            if (NucleusCommsNetwork.TryGet(CoreManager, out nucleusCommsNetwork))
+                return true;
+
+            Debug.LogError($"[{nameof(NucleusDissonancePlayer)}] on [{name}] found no [{nameof(NucleusCommsNetwork)}] for its session; this player will not be tracked.");
+
+            return false;
         }
 
         /// <summary>
-        /// Writes the local player name into the replicated member now, and again whenever Dissonance changes it.
+        /// Writes the name the controlling client joined the voice session with into the replicated member, or null while it has not joined.
         /// </summary>
-        /// <remarks>The handler is removed first so that it is never subscribed twice.</remarks>
-        private void BeginPublishingPlayerName()
+        /// <remarks>Does nothing on a peer that is not the server.</remarks>
+        private void ApplyPlayerName()
         {
-            _comms.LocalPlayerNameChanged -= OnLocalPlayerNameChanged;
-            _comms.LocalPlayerNameChanged += OnLocalPlayerNameChanged;
+            if (_serverNetwork is null)
+                return;
 
-            OnLocalPlayerNameChanged(_comms.LocalPlayerName);
-        }
+            string playerName = _serverNetwork.GetPlayerNameOrNull(NetworkSystem.ControllerConnectionId);
 
-        /// <summary>
-        /// Publishes the local player name to every observer.
-        /// </summary>
-        /// <param name="playerName">The local player's name, or null when Dissonance has not started and no name was set.</param>
-        private void OnLocalPlayerNameChanged(string playerName)
-        {
-            if (!string.IsNullOrEmpty(playerName))
+            if (Component.PlayerId.Value != playerName)
                 Component.PlayerId.Value = playerName;
+        }
+
+        /// <summary>
+        /// Stops following the server's player names.
+        /// </summary>
+        private void ReleaseServerNetwork()
+        {
+            if (_serverNetwork is null)
+                return;
+
+            _serverNetwork.PlayerNamesChanged -= ApplyPlayerName;
+            _serverNetwork = null;
         }
 
         /// <summary>
@@ -214,10 +242,6 @@ namespace Nucleus.Integrations.DissonanceVoice
         {
             StopTracking();
 
-            if (_comms is null)
-                return;
-
-            _comms.LocalPlayerNameChanged -= OnLocalPlayerNameChanged;
             _comms = null;
         }
     }

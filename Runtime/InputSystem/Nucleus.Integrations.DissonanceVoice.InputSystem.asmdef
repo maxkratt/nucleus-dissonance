@@ -1,0 +1,33 @@
+{
+    "name": "Nucleus.Integrations.DissonanceVoice.InputSystem",
+    "rootNamespace": "Nucleus.Integrations.DissonanceVoice",
+    "references": [
+        "DissonanceVoip",
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "NUCLEUS_DISSONANCE",
+        "NUCLEUS_DISSONANCE_INPUT_SYSTEM"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "",
+            "define": "NUCLEUS_DISSONANCE_INPUT_SYSTEM"
+        },
+        {
+            "name": "com.unity.ugui",
+            "expression": "2.0.0",
+            "define": "NUCLEUS_DISSONANCE_UGUI"
+        }
+    ],
+    "noEngineReferences": false
+}

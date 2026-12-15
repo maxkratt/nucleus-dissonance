@@ -4,6 +4,7 @@
     "references": [
         "Nucleus.Integrations.Unity",
         "Nucleus.Integrations.DissonanceVoice",
+        "Nucleus.Integrations.DissonanceVoice.InputSystem",
         "DissonanceVoip",
         "Unity.InputSystem",
         "UnityEngine.UI"

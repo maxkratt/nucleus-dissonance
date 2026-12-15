@@ -31,20 +31,22 @@ The package compiles to nothing until Dissonance is imported. An editor script a
 
 Turn on **Run In Background** in Project Settings > Player, or Dissonance logs an error and a peer that loses focus stops sending.
 
+## Push to talk
+
+Dissonance's own push to talk reads the legacy input manager, which throws in a project set to the Input System only. Use `NucleusPushToTalkTrigger` in place of `VoiceBroadcastTrigger` and choose its Push To Talk Key. The key is ignored while a uGUI or TextMesh Pro text field has focus. To read an input action or another UI, subclass it and override `IsTalkHeld` or `IsTyping`.
+
 ## How it works
 
 - `NucleusCommsNetwork` runs Dissonance as Host, Dedicated Server or Client to match the session, and stops it when the session ends. It updates on `TransportManager.ConnectionLocalStateChanged` and `ClientManager.LocalClientAuthenticated`.
 - Packets are sent as one message type, `DissonanceVoiceMessage`, on `Channel.Reliable` for control traffic and `Channel.Unreliable` for voice. Interest does not affect messages, so voice can reach every client in the session. Sends read directly from Dissonance's buffer and received arrays are pooled, so steady voice allocates nothing.
 - A host's own client and server exchange packets through an in-process queue, read on the next frame.
-- `NucleusDissonancePlayer` replicates the controlling client's Dissonance player name in a `NetworkMember<string>`, and every client that observes the object tracks it under that name. Late joiners get the name with the object. A dedicated server tracks nobody.
+- The server writes the name the controlling client joined the voice session with into `NucleusDissonancePlayer`'s `NetworkMember<string>`, and every client that observes the object tracks it under that name. Late joiners get the name with the object. A dedicated server tracks nobody.
 - A client that leaves the Nucleus session is removed from the voice session on `ServerManager.ClientDisconnecting`.
 
 ## Limits
 
-- A remote player outside a client's interest has no object on that client, so proximity rooms cannot place its voice. Global rooms are not affected.
-- The server accepts any player name from 1 to 64 characters that a client writes to its own player object; it does not check it against the name Dissonance recorded for that connection.
-- Nucleus has no flood cap for messages, so a hostile client can send voice packets as fast as its link allows, and the server relays them.
-- Dissonance's push to talk reads the legacy input manager, which throws in a project set to the Input System only. To use other input, subclass `VoiceBroadcastTrigger` and override `IsUserActivated`. The demo's `NucleusDemoPushToTalkTrigger` is an example.
+- A remote player outside a client's interest has no object on that client, so their proximity voice plays there at full volume with no direction. Keep the interest range larger than the reach of proximity chat. Dissonance matches players by grid cells, so that reach is up to 4 times the trigger's range along each axis: about 34 units diagonally across a floor at a range of 6. Global rooms are not affected.
+- The server drops a client's voice packets past 200 a second. Change it with Maximum Packets Per Second on `NucleusCommsNetwork`. To limit everything a client sends, use the Client Limits on Nucleus's transport or `UnityServerManager`.
 
 ## Demo
 

@@ -34,6 +34,15 @@ namespace Nucleus.Integrations.DissonanceVoice
     public sealed class NucleusCommsNetwork : BaseCommsNetwork<NucleusVoiceServer, NucleusVoiceClient, NucleusVoicePeer, Unit, Unit>
     {
         /// <summary>
+        /// Raised on the server when a connection's player name is set or removed.
+        /// </summary>
+        internal event PlayerNamesChangedHandler PlayerNamesChanged;
+        /// <summary>
+        /// The handler for <see cref="PlayerNamesChanged"/>.
+        /// </summary>
+        internal delegate void PlayerNamesChangedHandler();
+
+        /// <summary>
         /// The Dissonance comms component beside this network.
         /// </summary>
         public DissonanceComms Comms { get; private set; }
@@ -41,6 +50,15 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// The queues between a host's own client and server.
         /// </summary>
         internal NucleusVoiceLoopback Loopback { get; } = new();
+        /// <summary>
+        /// The most Dissonance packets the server accepts from one client in a second, or 0 for no limit. Packets past it are dropped.
+        /// </summary>
+        /// <remarks>Dissonance sends at most 100 voice packets a second, at its smallest frame size.</remarks>
+        public int MaximumPacketsPerSecond
+        {
+            get => _maximumPacketsPerSecond;
+            set => _maximumPacketsPerSecond = value;
+        }
 
         /// <summary>
         /// The CoreManager of the session this network follows.
@@ -71,6 +89,21 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// </summary>
         /// <remarks>On a host, packets for this id go through the loopback.</remarks>
         private uint _hostClientConnectionId = Connection.UnsetId;
+        /// <summary>
+        /// The limits on what each client sends this server.
+        /// </summary>
+        private readonly NucleusVoiceLimiter _limiter = new();
+        /// <summary>
+        /// The player names of the clients in this server's voice session.
+        /// </summary>
+        private readonly NucleusVoiceNames _playerNames = new();
+
+        /// <summary>
+        /// The most Dissonance packets the server accepts from one client in a second, or 0 for no limit.
+        /// </summary>
+        [SerializeField]
+        [Tooltip("The most voice packets the server accepts from one client in a second. Packets past it are dropped. 0 sets no limit.")]
+        private int _maximumPacketsPerSecond = 200;
 
         /// <summary>
         /// The comms networks alive in this process, by the CoreManager each follows.
@@ -151,6 +184,35 @@ namespace Nucleus.Integrations.DissonanceVoice
             hostPeer = default;
 
             return false;
+        }
+
+        /// <summary>
+        /// Gets the name a client joined this server's voice session with.
+        /// </summary>
+        /// <param name="connectionId">The id of the client's connection.</param>
+        /// <returns>The name, or null when the client has not joined.</returns>
+        internal string GetPlayerNameOrNull(uint connectionId) => _playerNames.GetOrNull(connectionId);
+
+        /// <summary>
+        /// Records the name a client joined this server's voice session with.
+        /// </summary>
+        /// <param name="connectionId">The id of the client's connection.</param>
+        /// <param name="playerName">The name the client joined with.</param>
+        internal void SetPlayerName(uint connectionId, string playerName)
+        {
+            _playerNames.Set(connectionId, playerName);
+
+            PlayerNamesChanged?.Invoke();
+        }
+
+        /// <summary>
+        /// Forgets every player name, as the voice session they belong to has stopped.
+        /// </summary>
+        internal void ClearPlayerNames()
+        {
+            _playerNames.Clear();
+
+            PlayerNamesChanged?.Invoke();
         }
 
         /// <inheritdoc/>
@@ -242,10 +304,18 @@ namespace Nucleus.Integrations.DissonanceVoice
         private void OnLocalClientAuthenticated(Connection localClientConnection) => ApplyRoles(localClientConnection);
 
         /// <summary>
-        /// Tells Dissonance a client is leaving while its connection is still valid.
+        /// Tells Dissonance a client is leaving while its connection is still valid, and forgets what was kept for it.
         /// </summary>
         /// <param name="connection">The departing client.</param>
-        private void OnClientDisconnecting(Connection connection) => Server?.NotifyClientDisconnected(new(connection));
+        private void OnClientDisconnecting(Connection connection)
+        {
+            Server?.NotifyClientDisconnected(new(connection));
+
+            _limiter.Remove(connection.Id);
+
+            if (_playerNames.Remove(connection.Id))
+                PlayerNamesChanged?.Invoke();
+        }
 
         /// <summary>
         /// Hands a received Dissonance packet to the half it is addressed to.
@@ -270,14 +340,31 @@ namespace Nucleus.Integrations.DissonanceVoice
 
                 if (messageContext.IsSenderServer)
                     Client?.NetworkReceivedPacket(packet);
-                else
-                    Server?.NetworkReceivedPacket(new(messageContext.SenderConnection), packet);
+                else if (Server is not null && IsWithinLimits(messageContext.SenderConnection, packet.Count))
+                    Server.NetworkReceivedPacket(new(messageContext.SenderConnection), packet);
             }
             finally
             {
                 if (messageContext.IsDeserialized)
                     TrackedArrayPool<byte>.Return(packet.Array, clearArray: false);
             }
+        }
+
+        /// <summary>
+        /// Counts a client's packet against its limits, and logs the first one refused.
+        /// </summary>
+        /// <param name="connection">The client that sent the packet.</param>
+        /// <param name="packetBytes">The size of the packet in bytes.</param>
+        /// <returns>True when the packet is within the limits.</returns>
+        private bool IsWithinLimits(Connection connection, int packetBytes)
+        {
+            if (_limiter.TryAccept(connection.Id, packetBytes, _maximumPacketsPerSecond, Time.realtimeSinceStartupAsDouble, out bool isFirstRefusal))
+                return true;
+
+            if (isFirstRefusal)
+                Debug.LogWarning($"[{nameof(NucleusCommsNetwork)}] dropped a voice packet of [{packetBytes}] bytes from connection [{connection.Id}]. The limits are [{NucleusVoiceLimiter.MaximumPacketBytes}] bytes and [{_maximumPacketsPerSecond}] packets a second. Later drops from this connection are not logged.");
+
+            return false;
         }
 
         /// <summary>

@@ -46,7 +46,9 @@ Notes
 
 - Voice is sent on Channel.Unreliable and Dissonance's control traffic on Channel.Reliable.
 - A host's own client and server exchange packets in process, without the transport.
-- A remote player outside a client's interest has no object on that client, so proximity rooms cannot place its
-  voice. Global rooms are not affected.
+- A remote player outside a client's interest has no object on that client, so their proximity voice plays there at
+  full volume with no direction. Keep the interest range larger than the reach of proximity chat, which is up to 4
+  times the trigger's range along each axis. Global rooms are not affected.
+- The server drops a client's voice packets past 200 a second (Maximum Packets Per Second on NucleusCommsNetwork).
 - Dissonance's push to talk reads the legacy input manager, which throws in a project set to the Input System only.
-  To use other input, subclass VoiceBroadcastTrigger and override IsUserActivated.
+  Use NucleusPushToTalkTrigger in place of VoiceBroadcastTrigger.

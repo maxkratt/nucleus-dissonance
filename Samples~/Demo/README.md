@@ -4,7 +4,7 @@ Two voice chat scenes. One peer hosts or runs a server and the others join by ad
 
 - Nucleus Players Demo: a player per connection on a tiled floor. Walk with WASD or the arrow keys.
   - Hold **V** to talk to everyone (the `Global` room), or tick **Voice activated global chat** in the bottom left.
-  - Nearby players hear you through Dissonance's proximity chat, which is voice activated. The range is set to 6, but Dissonance matches players by grid cells twice that size, so a voice can carry up to about 24 units.
+  - Nearby players hear you through Dissonance's proximity chat, which is voice activated. The range is set to 6, but Dissonance matches players by grid cells twice that size, so a voice can carry up to about 24 units along each axis, or 34 diagonally.
   - Rooms A and B carry voice to anyone standing in the same room.
   - Press **Y**, **U** or **I** to type to everyone, Room A or Room B; Enter sends and Esc cancels.
   - Your own player is blue and the others are red. Each has its Dissonance name above it, with a speaker icon while it speaks.
@@ -37,7 +37,7 @@ The speaker icon is CC0 (public domain).
 ## Scripts and components
 
 - `NucleusCommsNetwork` sets the Dissonance mode from the Nucleus roles. The panel shows both.
-- `NucleusDissonancePlayer` publishes the Dissonance name and gives Dissonance the position of the player's `Head` child. `NucleusDemoNameTag` follows its `PlayerIdChanged` event.
+- `NucleusDissonancePlayer` holds the player's Dissonance name, set by the server, and gives Dissonance the position of the player's `Head` child. `NucleusDemoNameTag` follows its `PlayerIdChanged` event.
 - Rooms A and B are Dissonance's own `VoiceBroadcastTrigger` and `VoiceReceiptTrigger` with **Use Collider Trigger**, on a trigger box with a kinematic rigidbody. They detect the local player's capsule collider, which has to be on the same object as its `NucleusDissonancePlayer`.
-- `NucleusDemoPushToTalkTrigger` is a `VoiceBroadcastTrigger` whose push to talk reads a key through the Input System. Dissonance's own push to talk reads the legacy input manager, which throws when the project uses the Input System only.
+- `NucleusPushToTalkTrigger` is the package's `VoiceBroadcastTrigger` whose push to talk reads a key through the Input System.
 - `NucleusDemoTextChat` sends with `DissonanceComms.Text`, over the same Nucleus messages as voice.

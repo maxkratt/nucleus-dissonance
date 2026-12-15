@@ -173,7 +173,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         /// </summary>
         [SerializeField]
         [Tooltip("Optional. The push to talk trigger the voice activation toggle switches.")]
-        private NucleusDemoPushToTalkTrigger _pushToTalkTrigger;
+        private NucleusPushToTalkTrigger _pushToTalkTrigger;
         /// <summary>
         /// The toggle that switches <see cref="_pushToTalkTrigger"/> between push to talk and voice activation.
         /// </summary>

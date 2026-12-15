@@ -2199,7 +2199,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1e944d8e8386244a9e50b2254b9c4fc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Nucleus.Integrations.DissonanceVoice.Samples.Demo::Nucleus.Integrations.DissonanceVoice.Samples.Demo.NucleusDemoPushToTalkTrigger
+  m_EditorClassIdentifier: Nucleus.Integrations.DissonanceVoice.InputSystem::Nucleus.Integrations.DissonanceVoice.NucleusPushToTalkTrigger
   _tokens:
     _tokens: []
   _channelTypeExpanded: 0

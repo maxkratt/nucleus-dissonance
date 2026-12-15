@@ -10,7 +10,7 @@ namespace Nucleus.Integrations.DissonanceVoice
     /// <remarks>
     /// Dissonance fixes its local player name when <c>DissonanceComms</c> starts.
     /// A Nucleus connection id only exists after authentication and changes on every reconnect, so it cannot serve as the name.
-    /// The controlling client writes the name, and observers receive it, late joiners included.
+    /// The server writes the name the controlling client joined the voice session with, and observers receive it, late joiners included.
     /// </remarks>
     public partial class NucleusDissonancePlayerComponent : NetworkComponent, IMemberWriteValidator<string>
     {
@@ -30,21 +30,9 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// </summary>
         public readonly NetworkMember<string> PlayerId = new();
 
-        /// <summary>
-        /// The longest player id the server accepts, in characters.
-        /// </summary>
-        /// <remarks>Dissonance's generated ids are 36 characters long.</remarks>
-        public const int MaximumPlayerIdLength = 64;
-
         /// <inheritdoc/>
-        /// <remarks>Declines a null, empty or over-long id. It does not check the id against the name Dissonance recorded for the connection.</remarks>
-        public MemberWriteAction ValidateMemberWrite(NetworkMember<string> networkMember, string proposedValue, Connection writingClientConnection)
-        {
-            if (string.IsNullOrEmpty(proposedValue) || proposedValue.Length > MaximumPlayerIdLength)
-                return MemberWriteAction.Decline;
-
-            return MemberWriteAction.Accept;
-        }
+        /// <remarks>Declines every write, because only the server sets the id.</remarks>
+        public MemberWriteAction ValidateMemberWrite(NetworkMember<string> networkMember, string proposedValue, Connection writingClientConnection) => MemberWriteAction.Decline;
 
         /// <inheritdoc/>
         public override void OnMembersChanged(ulong memberFlags, MemberChangeDirection memberChangeDirection) => MembersChanged?.Invoke(memberFlags, memberChangeDirection);

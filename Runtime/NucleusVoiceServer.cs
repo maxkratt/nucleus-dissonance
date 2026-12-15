@@ -25,12 +25,13 @@ namespace Nucleus.Integrations.DissonanceVoice
         }
 
         /// <inheritdoc/>
-        /// <remarks>Also drops the packets the host's client half sent that this server never read.</remarks>
+        /// <remarks>Also drops the packets the host's client half sent that this server never read, and the player names.</remarks>
         public override void Disconnect()
         {
             base.Disconnect();
 
             _network.Loopback.ClearToServer();
+            _network.ClearPlayerNames();
         }
 
         /// <summary>
@@ -61,6 +62,15 @@ namespace Nucleus.Integrations.DissonanceVoice
                     NucleusVoiceLoopback.Return(packet);
                 }
             }
+        }
+
+        /// <inheritdoc/>
+        /// <remarks>The connection is the one the packet arrived on. The name is the client's own claim, which Dissonance does not check.</remarks>
+        protected override void AddClient(ClientInfo<NucleusVoicePeer> client)
+        {
+            base.AddClient(client);
+
+            _network.SetPlayerName(client.Connection.ConnectionId, client.PlayerName);
         }
 
         /// <inheritdoc/>

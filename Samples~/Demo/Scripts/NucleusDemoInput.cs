@@ -11,7 +11,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
     internal static class NucleusDemoInput
     {
         /// <summary>
-        /// Returns whether a text field has focus, in which case the movement, push to talk and chat keys are ignored.
+        /// Returns whether a text field has focus, in which case the movement and chat keys are ignored.
         /// </summary>
         /// <returns>True while a text field has focus.</returns>
         public static bool IsTyping()

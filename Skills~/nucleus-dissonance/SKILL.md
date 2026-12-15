@@ -1,6 +1,6 @@
 ---
 name: nucleus-dissonance
-description: Covers voice chat in Nucleus games through Dissonance Voice Chat and the Nucleus Dissonance package (com.maxkratt.nucleus.dissonance). Explains NucleusCommsNetwork beside DissonanceComms, how Dissonance follows the session's roles (Host, DedicatedServer, Client, None), DissonanceVoiceMessage on Channel.Reliable and Channel.Unreliable, the host loopback, NucleusDissonancePlayer and its replicated PlayerId for positional voice, the NUCLEUS_DISSONANCE define and its installer, rooms and triggers, push to talk with the Input System, and the package's limits (interest and proximity rooms, unverified player names, no message flood cap). Load it when a Nucleus project uses Dissonance, when code touches any of these names, when voice is silent, one-way or not positional, or when someone asks how to add voice chat to a Nucleus game.
+description: Covers voice chat in Nucleus games through Dissonance Voice Chat and the Nucleus Dissonance package (com.maxkratt.nucleus.dissonance). Explains NucleusCommsNetwork beside DissonanceComms, how Dissonance follows the session's roles (Host, DedicatedServer, Client, None), DissonanceVoiceMessage on Channel.Reliable and Channel.Unreliable, the host loopback, NucleusDissonancePlayer and its replicated PlayerId for positional voice, the NUCLEUS_DISSONANCE define and its installer, rooms and triggers, push to talk with the Input System, and the package's limits (interest and proximity rooms, shared player names, the voice packet limit). Load it when a Nucleus project uses Dissonance, when code touches any of these names, when voice is silent, one-way or not positional, or when someone asks how to add voice chat to a Nucleus game.
 ---
 
 # Dissonance voice over Nucleus
@@ -33,20 +33,21 @@ Confirm any API against the package source (`Packages/com.maxkratt.nucleus.disso
 
 ## Positional voice
 
-- The controlling client writes `DissonanceComms.LocalPlayerName` into `NucleusDissonancePlayerComponent.PlayerId`; observers, late joiners included, track the object under that id. `IDissonancePlayer.PlayerId` returns the id Dissonance was last told, so a name change stops the old tracker before starting the new one. `PlayerIdChanged` fires after each start, move or stop; redraw name tags on it.
+- The server records the name each connection joins Dissonance with (`NucleusVoiceServer.AddClient`) and writes the controlling client's name into `NucleusDissonancePlayerComponent.PlayerId`, so the id is null until that client has joined; observers, late joiners included, track the object under that id. `IDissonancePlayer.PlayerId` returns the id Dissonance was last told, so a name change stops the old tracker before starting the new one. `PlayerIdChanged` fires after each start, move or stop; redraw name tags on it.
 - `NucleusCommsNetwork.TryGet(CoreManager, out NucleusCommsNetwork)` finds a session's network, which must exist before players spawn.
-- The server's `IMemberWriteValidator<string>` accepts 1 to `MaximumPlayerIdLength` (64) characters and does not check the id against Dissonance's record for that connection.
+- The server's `IMemberWriteValidator<string>` declines every client write. If two connections join with one name, the last one holds it.
 
 ## Troubleshooting
 
 - **No mode change at all**: `NucleusCommsNetwork` is disabled (no bound CoreManager) or `NUCLEUS_DISSONANCE` is missing.
 - **Players listed but no 3D placement**: the player prefab lacks `NucleusDissonancePlayer`, the remote player is outside this client's interest (no object), or the comms network spawned after the player (an error is logged).
-- **Push to talk throws** `InvalidOperationException` in an Input-System-only project: Dissonance's `VoiceBroadcastTrigger` reads `Input.GetAxis`. Subclass it and override `IsUserActivated` (the Demo sample's `NucleusDemoPushToTalkTrigger` reads a key this way), or use voice activation and `IsMuted`.
+- **Push to talk throws** `InvalidOperationException` in an Input-System-only project: Dissonance's `VoiceBroadcastTrigger` reads `Input.GetAxis`. Use `NucleusPushToTalkTrigger`, which reads `PushToTalkKey` through the Input System. Override `IsTalkHeld` for an input action and `IsTyping` for a UI other than uGUI or TextMesh Pro.
 - **Collider-triggered rooms never activate**: the trigger box needs a rigidbody (kinematic is fine) or the player collider does, and that collider must sit on the same GameObject as `NucleusDissonancePlayer`, since Dissonance looks the player up with `GetComponent<IDissonancePlayer>` on the collider it touched.
 - **Voice drops when the window loses focus**: Run In Background is off.
 
 ## Limits
 
-- Proximity rooms cannot place players outside a client's interest. Global rooms are unaffected.
-- Nucleus has no flood cap for messages; the server relays whatever a client sends.
+- Positional voice from a player outside a client's interest plays at full volume with no direction. Keep the interest range above the proximity reach (4 times the trigger range per axis). Global rooms are unaffected.
+- The server drops packets past `NucleusCommsNetwork.MaximumPacketsPerSecond` (200, 0 for no limit) or over 1024 bytes, and logs the first drop per connection.
+- A client can join voice under a name in use, which removes the other player from voice. Dissonance does this so a player can reconnect.
 - Host migration is untested.

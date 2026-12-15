@@ -2,13 +2,13 @@
 using Dissonance.Editor;
 using UnityEditor;
 
-namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo.Editor
+namespace Nucleus.Integrations.DissonanceVoice.Editor
 {
     /// <summary>
-    /// Draws Dissonance's broadcast trigger inspector for <see cref="NucleusDemoPushToTalkTrigger"/>, with the push to talk key below it.
+    /// Draws Dissonance's broadcast trigger inspector for <see cref="NucleusPushToTalkTrigger"/>, with the push to talk key below it.
     /// </summary>
-    [CustomEditor(typeof(NucleusDemoPushToTalkTrigger))]
-    public class NucleusDemoPushToTalkTriggerEditor : VoiceBroadcastTriggerEditor
+    [CustomEditor(typeof(NucleusPushToTalkTrigger), editorForChildClasses: true)]
+    public class NucleusPushToTalkTriggerEditor : VoiceBroadcastTriggerEditor
     {
         /// <inheritdoc/>
         public override void OnInspectorGUI()

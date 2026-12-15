@@ -1,0 +1,29 @@
+{
+    "name": "Nucleus.Integrations.DissonanceVoice.InputSystem.Editor",
+    "rootNamespace": "Nucleus.Integrations.DissonanceVoice.Editor",
+    "references": [
+        "Nucleus.Integrations.DissonanceVoice.InputSystem",
+        "DissonanceVoip",
+        "DissonanceVoipEditor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "NUCLEUS_DISSONANCE",
+        "NUCLEUS_DISSONANCE_INPUT_SYSTEM"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "",
+            "define": "NUCLEUS_DISSONANCE_INPUT_SYSTEM"
+        }
+    ],
+    "noEngineReferences": false
+}

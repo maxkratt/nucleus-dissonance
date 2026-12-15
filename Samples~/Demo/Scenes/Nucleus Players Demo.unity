@@ -738,7 +738,7 @@ TextMesh:
   m_GameObject: {fileID: 295737282}
   m_Text: 'Proximity chat
 
-    <size=50>players within 6 units hear you</size>'
+    <size=50>nearby players hear you</size>'
   m_OffsetZ: 0
   m_CharacterSize: 0.1
   m_LineSpacing: 1
@@ -4330,7 +4330,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Move with WASD. Hold V to talk to everyone. Players within 6 units hear you, and so does anyone in the same room. Press Y, U or I to type to everyone, Room A or Room B, Esc to cancel.
+  m_Text: Move with WASD. Hold V to talk to everyone. Nearby players hear you, and so does anyone in the same room. Press Y, U or I to type to everyone, Room A or Room B, Esc to cancel.
 --- !u!222 &1154921469
 CanvasRenderer:
   m_ObjectHideFlags: 0

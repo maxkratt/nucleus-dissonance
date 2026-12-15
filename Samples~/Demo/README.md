@@ -4,7 +4,7 @@ Two voice chat scenes. One peer hosts or runs a server and the others join by ad
 
 - Nucleus Players Demo: a player per connection on a tiled floor. Walk with WASD or the arrow keys.
   - Hold **V** to talk to everyone (the `Global` room), or tick **Voice activated global chat** in the bottom left.
-  - Players within 6 units hear you through Dissonance's proximity chat, which is voice activated.
+  - Nearby players hear you through Dissonance's proximity chat, which is voice activated. The range is set to 6, but Dissonance matches players by grid cells twice that size, so a voice can carry up to about 24 units.
   - Rooms A and B carry voice to anyone standing in the same room.
   - Press **Y**, **U** or **I** to type to everyone, Room A or Room B; Enter sends and Esc cancels.
   - Your own player is blue and the others are red. Each has its Dissonance name above it, with a speaker icon while it speaks.

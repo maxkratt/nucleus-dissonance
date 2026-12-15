@@ -1,7 +1,7 @@
 {
   "name": "com.maxkratt.nucleus.dissonance",
   "displayName": "Nucleus Dissonance",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "unity": "6000.5",
   "description": "Dissonance Voice Chat network integration for the Nucleus netcode engine. Voice is sent as Nucleus messages over the session's own transport. Requires Nucleus 0.6.0 or later in Assets/Nucleus and Dissonance Voice Chat 9.0.9 or later from the Unity Asset Store.",
   "license": "MIT",

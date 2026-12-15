@@ -34,7 +34,7 @@ top left has the Host, Join and Server buttons and lists the players, with a dot
 hear yourself. The demos need the Input System package and the Universal Render Pipeline.
 
 - Nucleus Players Demo: a player per connection on a tiled floor. Walk with WASD. Hold V to talk to everyone, or tick
-  the box in the bottom left to make that voice activated. Players within 6 units hear you, and Rooms A and B carry
+  the box in the bottom left to make that voice activated. Nearby players hear you, and Rooms A and B carry
   voice to anyone standing in the same room. Press Y, U or I to type to everyone, Room A or Room B.
 - Nucleus Basic Demo: one global room with no player objects. Voice activated.
 

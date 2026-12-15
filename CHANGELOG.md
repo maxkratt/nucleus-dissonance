@@ -1,5 +1,8 @@
 # Changelog
 
+## Nucleus Dissonance 0.2.2
+- Nucleus Players Demo: corrected the proximity chat labels. At the demo's range of 6, a voice can carry up to about 24 units.
+
 ## Nucleus Dissonance 0.2.1
 - Nucleus Players Demo: fixed proximity chat in builds, where the broadcast and receipt triggers had different ranges.
 - Demo scenes: the address, port and message fields show their text.

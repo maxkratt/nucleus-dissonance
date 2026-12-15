@@ -1,5 +1,10 @@
 # Changelog
 
+## Nucleus Dissonance 0.2.1
+- Nucleus Players Demo: fixed proximity chat in builds, where the broadcast and receipt triggers had different ranges.
+- Demo scenes: the address, port and message fields show their text.
+- Demo panel: the dot beside a player lights while they speak, for remote players and your own.
+
 ## Nucleus Dissonance 0.2.0
 - `NucleusDissonancePlayer.PlayerIdChanged`: raised when the player starts being tracked, moves to a new id, or stops.
 - `DissonanceSetup` prefab: a `DissonanceComms` with a `NucleusCommsNetwork`, ready to drop into the scene that starts the session.

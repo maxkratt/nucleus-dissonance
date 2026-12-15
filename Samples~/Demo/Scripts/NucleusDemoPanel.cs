@@ -45,6 +45,11 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         /// The rows shown in the player list, one per player, reused as players come and go.
         /// </summary>
         private readonly List<NucleusDemoPlayerRow> _playerRows = new();
+        /// <summary>
+        /// The players who are speaking.
+        /// They are collected from events because <see cref="VoicePlayerState.IsSpeaking"/> is still false for a remote player when its started event is raised.
+        /// </summary>
+        private readonly HashSet<VoicePlayerState> _speakingPlayers = new();
 
         /// <summary>
         /// The bound transport manager, which reports this peer's connections starting and stopping.
@@ -214,10 +219,8 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
             _transportManager = NucleusUnity.BoundCoreManager.TransportManager;
             _transportManager.ConnectionLocalStateChanged += OnConnectionLocalStateChanged;
             _nucleusCommsNetwork.ModeChanged += OnModeChanged;
-            _comms.OnPlayerJoinedSession += OnPlayerChanged;
-            _comms.OnPlayerLeftSession += OnPlayerChanged;
-            _comms.OnPlayerStartedSpeaking += OnPlayerChanged;
-            _comms.OnPlayerStoppedSpeaking += OnPlayerChanged;
+            _comms.OnPlayerJoinedSession += OnPlayerJoinedSession;
+            _comms.OnPlayerLeftSession += OnPlayerLeftSession;
             _comms.LocalPlayerNameChanged += OnLocalPlayerNameChanged;
 
             ShowSession(StartStatusText);
@@ -233,8 +236,11 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         /// </remarks>
         private void Start()
         {
-            if (_comms != null)
-                ShowPlayers();
+            if (_comms == null)
+                return;
+
+            ListenToPlayers();
+            ShowPlayers();
         }
 
         /// <summary>
@@ -250,11 +256,12 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
 
             if (_comms != null)
             {
-                _comms.OnPlayerJoinedSession -= OnPlayerChanged;
-                _comms.OnPlayerLeftSession -= OnPlayerChanged;
-                _comms.OnPlayerStartedSpeaking -= OnPlayerChanged;
-                _comms.OnPlayerStoppedSpeaking -= OnPlayerChanged;
+                _comms.OnPlayerJoinedSession -= OnPlayerJoinedSession;
+                _comms.OnPlayerLeftSession -= OnPlayerLeftSession;
                 _comms.LocalPlayerNameChanged -= OnLocalPlayerNameChanged;
+
+                foreach (VoicePlayerState voicePlayerState in _comms.Players)
+                    StopListening(voicePlayerState);
             }
         }
 
@@ -362,6 +369,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         private void OnModeChanged(NetworkMode networkMode)
         {
             ShowMode();
+            ListenToPlayers();
             ShowPlayers();
         }
 
@@ -401,10 +409,80 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         }
 
         /// <summary>
-        /// Lists the players again when one joins, leaves, or starts or stops speaking.
+        /// Listens to a player who joined the session, and lists the players again.
         /// </summary>
-        /// <param name="voicePlayerState">The player that changed.</param>
-        private void OnPlayerChanged(VoicePlayerState voicePlayerState) => ShowPlayers();
+        /// <param name="voicePlayerState">The player who joined.</param>
+        private void OnPlayerJoinedSession(VoicePlayerState voicePlayerState)
+        {
+            Listen(voicePlayerState);
+            ShowPlayers();
+        }
+
+        /// <summary>
+        /// Forgets a player who left the session, and lists the players again.
+        /// </summary>
+        /// <param name="voicePlayerState">The player who left.</param>
+        private void OnPlayerLeftSession(VoicePlayerState voicePlayerState)
+        {
+            StopListening(voicePlayerState);
+            _speakingPlayers.Remove(voicePlayerState);
+            ShowPlayers();
+        }
+
+        /// <summary>
+        /// Lights the dot of a player who started speaking.
+        /// </summary>
+        /// <param name="voicePlayerState">The player who started speaking.</param>
+        private void OnStartedSpeaking(VoicePlayerState voicePlayerState)
+        {
+            _speakingPlayers.Add(voicePlayerState);
+            ShowPlayers();
+        }
+
+        /// <summary>
+        /// Darkens the dot of a player who stopped speaking.
+        /// </summary>
+        /// <param name="voicePlayerState">The player who stopped speaking.</param>
+        private void OnStoppedSpeaking(VoicePlayerState voicePlayerState)
+        {
+            _speakingPlayers.Remove(voicePlayerState);
+            ShowPlayers();
+        }
+
+        /// <summary>
+        /// Listens to the speaking events of every player in the session.
+        /// </summary>
+        private void ListenToPlayers()
+        {
+            foreach (VoicePlayerState voicePlayerState in _comms.Players)
+                Listen(voicePlayerState);
+        }
+
+        /// <summary>
+        /// Listens to a player's speaking events, once.
+        /// </summary>
+        /// <param name="voicePlayerState">The player to listen to.</param>
+        /// <remarks>
+        /// <see cref="DissonanceComms"/> raises its own speaking events for remote players only, so each player's events are used.
+        /// The handlers are removed first so that they are never subscribed twice.
+        /// </remarks>
+        private void Listen(VoicePlayerState voicePlayerState)
+        {
+            StopListening(voicePlayerState);
+
+            voicePlayerState.OnStartedSpeaking += OnStartedSpeaking;
+            voicePlayerState.OnStoppedSpeaking += OnStoppedSpeaking;
+        }
+
+        /// <summary>
+        /// Stops listening to a player's speaking events.
+        /// </summary>
+        /// <param name="voicePlayerState">The player to stop listening to.</param>
+        private void StopListening(VoicePlayerState voicePlayerState)
+        {
+            voicePlayerState.OnStartedSpeaking -= OnStartedSpeaking;
+            voicePlayerState.OnStoppedSpeaking -= OnStoppedSpeaking;
+        }
 
         /// <summary>
         /// Lists the players again once Dissonance has named the local player.
@@ -456,7 +534,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
                 VoicePlayerState voicePlayerState = voicePlayerStates[i];
                 NucleusDemoPlayerRow playerRow = GetRow(i);
                 playerRow.gameObject.SetActive(true);
-                playerRow.Show(voicePlayerState.Name, voicePlayerState.IsLocalPlayer, voicePlayerState.IsSpeaking);
+                playerRow.Show(voicePlayerState.Name, voicePlayerState.IsLocalPlayer, _speakingPlayers.Contains(voicePlayerState));
             }
 
             for (int i = voicePlayerStates.Count; i < _playerRows.Count; i++)

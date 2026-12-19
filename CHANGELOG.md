@@ -1,5 +1,8 @@
 # Changelog
 
+## Nucleus Dissonance 0.3.1
+- Requires Nucleus 0.8.0, and follows its renames: `NucleusUnity.CoreManager`, `NetworkRole` and `MemberWriteAction.Reject`.
+
 ## Nucleus Dissonance 0.3.0
 - `NucleusPushToTalkTrigger`: push to talk with an Input System key, ignored while a uGUI or TextMesh Pro text field has focus. It was the demo's `NucleusDemoPushToTalkTrigger`.
 - `NucleusCommsNetwork`: the server drops a client's packets past 200 a second (`MaximumPacketsPerSecond`, 0 for no limit) and any packet over 1024 bytes.

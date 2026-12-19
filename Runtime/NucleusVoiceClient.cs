@@ -21,10 +21,10 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// <summary>
         /// Creates a client for a comms network.
         /// </summary>
-        /// <param name="network">The comms network which owns this client.</param>
-        internal NucleusVoiceClient(NucleusCommsNetwork network) : base(network)
+        /// <param name="nucleusCommsNetwork">The comms network which owns this client.</param>
+        internal NucleusVoiceClient(NucleusCommsNetwork nucleusCommsNetwork) : base(nucleusCommsNetwork)
         {
-            _network = network;
+            _network = nucleusCommsNetwork;
         }
 
         /// <inheritdoc/>

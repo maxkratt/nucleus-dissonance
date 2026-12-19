@@ -18,10 +18,10 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// <summary>
         /// Creates a server for a comms network.
         /// </summary>
-        /// <param name="network">The comms network which owns this server.</param>
-        internal NucleusVoiceServer(NucleusCommsNetwork network)
+        /// <param name="nucleusCommsNetwork">The comms network which owns this server.</param>
+        internal NucleusVoiceServer(NucleusCommsNetwork nucleusCommsNetwork)
         {
-            _network = network;
+            _network = nucleusCommsNetwork;
         }
 
         /// <inheritdoc/>
@@ -37,8 +37,8 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// <summary>
         /// Tells Dissonance a client has left, so it drops the player.
         /// </summary>
-        /// <param name="peer">The client which left.</param>
-        internal void NotifyClientDisconnected(NucleusVoicePeer peer) => ClientDisconnected(peer);
+        /// <param name="nucleusVoicePeer">The client which left.</param>
+        internal void NotifyClientDisconnected(NucleusVoicePeer nucleusVoicePeer) => ClientDisconnected(nucleusVoicePeer);
 
         /// <inheritdoc/>
         /// <remarks>

@@ -29,7 +29,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         /// </summary>
         private DissonanceComms _comms;
         /// <summary>
-        /// The channel the open message field sends to, or null while the field is closed.
+        /// The channel the open message field sends to, or <see langword="null"/> while the field is closed.
         /// </summary>
         private NucleusDemoChatChannel _openChannel;
 
@@ -130,7 +130,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
             foreach (NucleusDemoChatChannel channel in _channels)
             {
                 /* The keyboard indexer throws for Key.None, the value a new array element starts with. */
-                if (channel.Key != Key.None && keyboard[channel.Key].wasPressedThisFrame)
+                if (channel.Key is not Key.None && keyboard[channel.Key].wasPressedThisFrame)
                 {
                     Open(channel);
 

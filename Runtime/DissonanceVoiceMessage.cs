@@ -15,8 +15,7 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// The packet as Dissonance wrote it.
         /// </summary>
         /// <remarks>
-        /// The sender points it into Dissonance's own send buffer. The receiver reads it into an array rented from <c>TrackedArrayPool</c>,
-        /// which <see cref="NucleusCommsNetwork"/> returns once Dissonance has processed the packet.
+        /// The sender points it into Dissonance's own send buffer. The receiver reads it into an array rented from <c>TrackedArrayPool</c>, which <see cref="NucleusCommsNetwork"/> returns once Dissonance has processed the packet.
         /// </remarks>
         public ArraySegment<byte> Packet;
     }

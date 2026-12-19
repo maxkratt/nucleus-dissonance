@@ -42,7 +42,7 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// Gets the name a connection joined with.
         /// </summary>
         /// <param name="connectionId">The id of the connection.</param>
-        /// <returns>The name, or null when the connection holds none.</returns>
+        /// <returns>The name, or <see langword="null"/> when the connection holds none.</returns>
         public string GetOrNull(uint connectionId) => _names.TryGetValue(connectionId, out string playerName) ? playerName : null;
 
         /// <summary>

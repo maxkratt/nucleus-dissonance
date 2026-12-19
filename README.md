@@ -5,7 +5,7 @@ A [Dissonance Voice Chat](https://assetstore.unity.com/packages/tools/audio/diss
 ## Requirements
 
 - Unity 6.5 (6000.5) or later.
-- Nucleus 0.6.0 or later, in `Assets/Nucleus`.
+- Nucleus 0.8.0 or later, in `Assets/Nucleus`.
 - Dissonance Voice Chat 9.0.9 or later, from the Unity Asset Store.
 
 ## Install

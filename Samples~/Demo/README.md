@@ -14,7 +14,7 @@ The speaker icon is CC0 (public domain).
 
 ## Requirements
 
-- Nucleus 0.6.0 or later, Dissonance Voice Chat 9.0.9 or later, the Input System package, and the Universal Render Pipeline (the materials use URP Lit and Unlit).
+- Nucleus 0.8.0 or later, Dissonance Voice Chat 9.0.9 or later, the Input System package, and the Universal Render Pipeline (the materials use URP Lit and Unlit).
 - A microphone, and headphones if two peers run on one machine, or the speakers feed back into the microphone.
 
 ## Setup

@@ -87,12 +87,12 @@ namespace Nucleus.Integrations.DissonanceVoice.Installer
 
             /* Several members of the enum share a value, so an obsolete alias can only be recognised by its field.
              * Unity warns when an obsolete target is used. */
-            foreach (System.Reflection.FieldInfo field in typeof(BuildTarget).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
+            foreach (System.Reflection.FieldInfo fieldInfo in typeof(BuildTarget).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
             {
-                if (Attribute.IsDefined(field, typeof(ObsoleteAttribute)))
+                if (Attribute.IsDefined(fieldInfo, typeof(ObsoleteAttribute)))
                     continue;
 
-                BuildTarget buildTarget = (BuildTarget)field.GetValue(null);
+                BuildTarget buildTarget = (BuildTarget)fieldInfo.GetValue(null);
                 BuildTargetGroup buildTargetGroup = BuildPipeline.GetBuildTargetGroup(buildTarget);
 
                 if (buildTargetGroup is BuildTargetGroup.Unknown || !BuildPipeline.IsBuildTargetSupported(buildTargetGroup, buildTarget))
@@ -111,7 +111,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Installer
         /// Adds the define to one build target or removes it.
         /// </summary>
         /// <param name="namedBuildTarget">The build target to change.</param>
-        /// <param name="isDefineWanted">True to add the define, false to remove it.</param>
+        /// <param name="isDefineWanted"><see langword="true"/> to add the define, <see langword="false"/> to remove it.</param>
         /// <returns>True when the list was changed.</returns>
         private static bool TrySetDefine(NamedBuildTarget namedBuildTarget, bool isDefineWanted)
         {

@@ -14,6 +14,16 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         /// <summary>
         /// The key that opens the message field for this channel.
         /// </summary>
+        public Key Key => _key;
+
+        /// <summary>
+        /// The Dissonance room the channel's messages are sent to.
+        /// </summary>
+        public string RoomName => _roomName;
+
+        /// <summary>
+        /// The key that opens the message field for this channel.
+        /// </summary>
         [SerializeField]
         [Tooltip("The key that opens the message field for this channel.")]
         private Key _key;
@@ -23,16 +33,6 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         [SerializeField]
         [Tooltip("The Dissonance room the channel's messages are sent to.")]
         private string _roomName;
-
-        /// <summary>
-        /// The key that opens the message field for this channel.
-        /// </summary>
-        public Key Key => _key;
-
-        /// <summary>
-        /// The Dissonance room the channel's messages are sent to.
-        /// </summary>
-        public string RoomName => _roomName;
     }
 }
 #endif

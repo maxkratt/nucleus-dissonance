@@ -36,7 +36,7 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// Creates a peer from a connection id.
         /// </summary>
         /// <param name="connectionId">The id of the client's connection.</param>
-        /// <param name="connection">The connection of the client, or null when nothing is sent to it.</param>
+        /// <param name="connection">The connection of the client, or <see langword="null"/> when nothing is sent to it.</param>
         internal NucleusVoicePeer(uint connectionId, Connection connection)
         {
             Connection = connection;

@@ -41,10 +41,10 @@ namespace Nucleus.Integrations.DissonanceVoice.Tests
         [Test]
         public void NonPeerObject_IsNotEqual()
         {
-            NucleusVoicePeer peer = new(connectionId: 7, connection: null);
+            NucleusVoicePeer nucleusVoicePeer = new(connectionId: 7, connection: null);
 
-            Assert.IsFalse(peer.Equals((object)7u));
-            Assert.IsFalse(peer.Equals(null));
+            Assert.IsFalse(nucleusVoicePeer.Equals((object)7u));
+            Assert.IsFalse(nucleusVoicePeer.Equals(null));
         }
 
         /// <summary>

@@ -34,6 +34,20 @@ namespace Nucleus.Integrations.DissonanceVoice
     public sealed class NucleusCommsNetwork : BaseCommsNetwork<NucleusVoiceServer, NucleusVoiceClient, NucleusVoicePeer, Unit, Unit>
     {
         /// <summary>
+        /// The Dissonance comms component beside this network.
+        /// </summary>
+        public DissonanceComms Comms { get; private set; }
+        /// <summary>
+        /// The most Dissonance packets the server accepts from one client in a second, or <see cref="NucleusVoiceLimiter.UnsetLimit"/> for no limit. Packets past it are dropped.
+        /// </summary>
+        /// <remarks>Dissonance sends at most 100 voice packets a second, at its smallest frame size.</remarks>
+        public int MaximumPacketsPerSecond
+        {
+            get => _maximumPacketsPerSecond;
+            set => _maximumPacketsPerSecond = value;
+        }
+
+        /// <summary>
         /// Raised on the server when a connection's player name is set or removed.
         /// </summary>
         internal event PlayerNamesChangedHandler PlayerNamesChanged;
@@ -43,22 +57,9 @@ namespace Nucleus.Integrations.DissonanceVoice
         internal delegate void PlayerNamesChangedHandler();
 
         /// <summary>
-        /// The Dissonance comms component beside this network.
-        /// </summary>
-        public DissonanceComms Comms { get; private set; }
-        /// <summary>
         /// The queues between a host's own client and server.
         /// </summary>
         internal NucleusVoiceLoopback Loopback { get; } = new();
-        /// <summary>
-        /// The most Dissonance packets the server accepts from one client in a second, or 0 for no limit. Packets past it are dropped.
-        /// </summary>
-        /// <remarks>Dissonance sends at most 100 voice packets a second, at its smallest frame size.</remarks>
-        public int MaximumPacketsPerSecond
-        {
-            get => _maximumPacketsPerSecond;
-            set => _maximumPacketsPerSecond = value;
-        }
 
         /// <summary>
         /// The CoreManager of the session this network follows.
@@ -99,7 +100,7 @@ namespace Nucleus.Integrations.DissonanceVoice
         private readonly NucleusVoiceNames _playerNames = new();
 
         /// <summary>
-        /// The most Dissonance packets the server accepts from one client in a second, or 0 for no limit.
+        /// The most Dissonance packets the server accepts from one client in a second, or <see cref="NucleusVoiceLimiter.UnsetLimit"/> for no limit.
         /// </summary>
         [SerializeField]
         [Tooltip("The most voice packets the server accepts from one client in a second. Packets past it are dropped. 0 sets no limit.")]
@@ -145,23 +146,23 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// <summary>
         /// Sends a packet from this peer's server half to one client.
         /// </summary>
-        /// <param name="peer">The client to send to.</param>
+        /// <param name="nucleusVoicePeer">The client to send to.</param>
         /// <param name="channel">The channel to send on.</param>
         /// <param name="packet">The packet, which is only valid until this call returns.</param>
         /// <remarks>
         /// A host's own client is reached through the loopback.
         /// Connections are pooled, so a packet for any other peer is dropped unless its connection is usable and still has the peer's id.
         /// </remarks>
-        internal void SendToPeer(NucleusVoicePeer peer, Channel channel, ArraySegment<byte> packet)
+        internal void SendToPeer(NucleusVoicePeer nucleusVoicePeer, Channel channel, ArraySegment<byte> packet)
         {
-            if (Mode is NetworkMode.Host && peer.ConnectionId == _hostClientConnectionId)
+            if (Mode is NetworkMode.Host && nucleusVoicePeer.ConnectionId == _hostClientConnectionId)
             {
                 Loopback.EnqueueToClient(packet);
 
                 return;
             }
 
-            if (peer.Connection is not { IsUsable: true } connection || connection.Id != peer.ConnectionId)
+            if (nucleusVoicePeer.Connection is not { IsUsable: true } connection || connection.Id != nucleusVoicePeer.ConnectionId)
                 return;
 
             Send(connection, channel, packet);
@@ -174,7 +175,7 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// <returns>True when this peer has a client whose id the server has assigned.</returns>
         internal bool TryGetHostPeer(out NucleusVoicePeer hostPeer)
         {
-            if (_transportManager.TryGetLocalClientConnection(out Connection localClientConnection) && localClientConnection.Id != Connection.UnsetId)
+            if (_transportManager.TryGetLocalClientConnection(out Connection localClientConnection) && localClientConnection.Id is not Connection.UnsetId)
             {
                 hostPeer = new(localClientConnection);
 
@@ -190,7 +191,7 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// Gets the name a client joined this server's voice session with.
         /// </summary>
         /// <param name="connectionId">The id of the client's connection.</param>
-        /// <returns>The name, or null when the client has not joined.</returns>
+        /// <returns>The name, or <see langword="null"/> when the client has not joined.</returns>
         internal string GetPlayerNameOrNull(uint connectionId) => _playerNames.GetOrNull(connectionId);
 
         /// <summary>
@@ -238,13 +239,13 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// Finds the session, subscribes to its events and registers this network for players to find.
         /// </summary>
         /// <remarks>
-        /// The Unity integration binds the CoreManager before ordinary components wake, so a null here means the scene has none.
+        /// The Unity integration binds the CoreManager before ordinary components wake, so a <see langword="null"/> here means the scene has none.
         /// </remarks>
         private void Awake()
         {
             Comms = GetComponent<DissonanceComms>();
 
-            _coreManager = NucleusUnity.BoundCoreManager;
+            _coreManager = NucleusUnity.CoreManager;
 
             if (_coreManager is null)
             {
@@ -370,10 +371,10 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// <summary>
         /// Resolves the Dissonance mode for the roles this peer holds and starts it when it differs from the one running.
         /// </summary>
-        /// <param name="authenticatedConnection">This peer's own client connection when the caller is its authentication, otherwise null.</param>
+        /// <param name="authenticatedConnection">This peer's own client connection when the caller is its authentication, otherwise <see langword="null"/>.</param>
         /// <remarks>
         /// The run and stop calls only queue a change, which Dissonance applies on its next update.
-        /// When <see cref="NucleusVoiceRoles.Resolve"/> returns null, the running mode is left alone until the local client authenticates and this is called again.
+        /// When <see cref="NucleusVoiceRoles.Resolve"/> returns <see langword="null"/>, the running mode is left alone until the local client authenticates and this is called again.
         /// </remarks>
         private void ApplyRoles(Connection authenticatedConnection)
         {

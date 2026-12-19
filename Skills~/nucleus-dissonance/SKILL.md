@@ -11,7 +11,7 @@ Confirm any API against the package source (`Packages/com.maxkratt.nucleus.disso
 
 ## Setup
 
-- Import Nucleus 0.6.0 or later and Dissonance 9.0.9 or later, then this package. The `Installer` assembly adds `NUCLEUS_DISSONANCE` to the scripting defines while the `DissonanceVoip` assembly exists and removes it when it does not. Every other assembly is constrained to that define. If it is missing, Dissonance is missing or the editor has not reloaded since the import.
+- Import Nucleus 0.8.0 or later and Dissonance 9.0.9 or later, then this package. The `Installer` assembly adds `NUCLEUS_DISSONANCE` to the scripting defines while the `DissonanceVoip` assembly exists and removes it when it does not. Every other assembly is constrained to that define. If it is missing, Dissonance is missing or the editor has not reloaded since the import.
 - One GameObject, in the scene that starts the session: `DissonanceComms`, `NucleusCommsNetwork` (together, the package's `DissonanceSetup` prefab), and Dissonance's `VoiceBroadcastTrigger` and `VoiceReceiptTrigger` on the same room. `NucleusCommsNetwork` resolves `NucleusUnity.BoundCoreManager` in `Awake`; a scene without a `UnityCoreManager` logs an error and disables it.
 - The player prefab gets `NucleusDissonancePlayer` beside its `NetworkSystemObject`. `_trackingTransform` places the voice (defaults to the object's transform).
 - Player Settings > Run In Background on.

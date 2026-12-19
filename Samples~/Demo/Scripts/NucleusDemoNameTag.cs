@@ -14,16 +14,6 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
     public class NucleusDemoNameTag : MonoBehaviour
     {
         /// <summary>
-        /// The name of the colour property of the Universal Render Pipeline's Lit shader.
-        /// </summary>
-        private const string BaseColorPropertyName = "_BaseColor";
-
-        /// <summary>
-        /// The id of <see cref="BaseColorPropertyName"/>.
-        /// </summary>
-        private static readonly int BaseColorPropertyId = Shader.PropertyToID(BaseColorPropertyName);
-
-        /// <summary>
         /// The block that sets the body's colour without copying its material.
         /// </summary>
         private MaterialPropertyBlock _materialPropertyBlock;
@@ -32,7 +22,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         /// </summary>
         private Transform _textTransform;
         /// <summary>
-        /// The camera the tag faces, or null when the scene has no main camera.
+        /// The camera the tag faces, or <see langword="null"/> when the scene has no main camera.
         /// </summary>
         private Transform _cameraTransform;
 
@@ -66,6 +56,16 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         [SerializeField]
         [Tooltip("The body colour of every other player.")]
         private Color _remoteColor = new(1f, 0.4f, 0.35f);
+
+        /// <summary>
+        /// The id of <see cref="BaseColorPropertyName"/>.
+        /// </summary>
+        private static readonly int BaseColorPropertyId = Shader.PropertyToID(BaseColorPropertyName);
+
+        /// <summary>
+        /// The name of the colour property of the Universal Render Pipeline's Lit shader.
+        /// </summary>
+        private const string BaseColorPropertyName = "_BaseColor";
 
         /// <summary>
         /// Subscribes to the player's id and shows the id it already has.

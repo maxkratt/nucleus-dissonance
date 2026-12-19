@@ -10,30 +10,6 @@ namespace Nucleus.Integrations.DissonanceVoice
     internal sealed class NucleusVoiceLimiter
     {
         /// <summary>
-        /// The packets one connection has sent in its current window.
-        /// </summary>
-        private struct Window
-        {
-            /// <summary>
-            /// When the window started, in seconds.
-            /// </summary>
-            public double StartTime;
-            /// <summary>
-            /// The packets received since the window started.
-            /// </summary>
-            public int PacketCount;
-            /// <summary>
-            /// True once a packet from this connection has been refused.
-            /// </summary>
-            public bool IsRefusalReported;
-        }
-
-        /// <summary>
-        /// The current window of each connection, by connection id.
-        /// </summary>
-        private readonly Dictionary<uint, Window> _windows = new();
-
-        /// <summary>
         /// The largest packet accepted, in bytes.
         /// </summary>
         /// <remarks>Dissonance writes every packet into a buffer of this size.</remarks>
@@ -42,6 +18,11 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// The value that leaves the packet rate unlimited.
         /// </summary>
         public const int UnsetLimit = 0;
+
+        /// <summary>
+        /// The current window of each connection, by connection id.
+        /// </summary>
+        private readonly Dictionary<uint, Window> _windows = new();
 
         /// <summary>
         /// Counts a packet and decides whether the server should read it.
@@ -81,6 +62,25 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// </summary>
         /// <param name="connectionId">The id of the connection.</param>
         public void Remove(uint connectionId) => _windows.Remove(connectionId);
+
+        /// <summary>
+        /// The packets one connection has sent in its current window.
+        /// </summary>
+        private struct Window
+        {
+            /// <summary>
+            /// When the window started, in seconds.
+            /// </summary>
+            public double StartTime;
+            /// <summary>
+            /// The packets received since the window started.
+            /// </summary>
+            public int PacketCount;
+            /// <summary>
+            /// True once a packet from this connection has been refused.
+            /// </summary>
+            public bool IsRefusalReported;
+        }
     }
 }
 #endif

@@ -13,13 +13,11 @@ namespace Nucleus.Integrations.DissonanceVoice
     /// </summary>
     /// <remarks>
     /// <para>
-    /// Add it to the player prefab beside a <see cref="NetworkSystemObject"/>. The server writes the name the controlling client joined the
-    /// voice session with into <see cref="NucleusDissonancePlayerComponent.PlayerId"/>, and every client that observes the object tracks it under that name.
+    /// Add it to the player prefab beside a <see cref="NetworkSystemObject"/>. The server writes the name the controlling client joined the voice session with into <see cref="NucleusDissonancePlayerComponent.PlayerId"/>, and every client that observes the object tracks it under that name.
     /// A dedicated server holds no client role and never tracks.
     /// </para>
     /// <para>
-    /// A remote player outside a client's interest range has no object on that client, so its positional voice plays there at full
-    /// volume with no direction. Keep the interest range larger than the reach of proximity chat. Global rooms are not affected.
+    /// A remote player outside a client's interest range has no object on that client, so its positional voice plays there at full volume with no direction. Keep the interest range larger than the reach of proximity chat. Global rooms are not affected.
     /// </para>
     /// <para>
     /// The <see cref="NucleusCommsNetwork"/> of the session has to exist before players spawn, so keep it in the scene that starts the session.
@@ -64,18 +62,18 @@ namespace Nucleus.Integrations.DissonanceVoice
         public bool IsTracking => _trackedPlayerId is not null;
 
         /// <summary>
-        /// The id Dissonance was last told this object stands for, or null while it is not tracked.
+        /// The id Dissonance was last told this object stands for, or <see langword="null"/> while it is not tracked.
         /// </summary>
         /// <remarks>
         /// Dissonance finds a tracker by its <see cref="PlayerId"/>, so that property returns this value until the old tracker has been stopped, even when the replicated member has already changed.
         /// </remarks>
         private string _trackedPlayerId;
         /// <summary>
-        /// The comms this object is tracked by, or null outside this peer's client role.
+        /// The comms this object is tracked by, or <see langword="null"/> outside this peer's client role.
         /// </summary>
         private DissonanceComms _comms;
         /// <summary>
-        /// The comms network whose player names this object follows, or null outside this peer's server role.
+        /// The comms network whose player names this object follows, or <see langword="null"/> outside this peer's server role.
         /// </summary>
         private NucleusCommsNetwork _serverNetwork;
 
@@ -156,7 +154,7 @@ namespace Nucleus.Integrations.DissonanceVoice
         }
 
         /// <summary>
-        /// Writes the name the controlling client joined the voice session with into the replicated member, or null while it has not joined.
+        /// Writes the name the controlling client joined the voice session with into the replicated member, or <see langword="null"/> while it has not joined.
         /// </summary>
         /// <remarks>Does nothing on a peer that is not the server.</remarks>
         private void ApplyPlayerName()

@@ -31,8 +31,8 @@ namespace Nucleus.Integrations.DissonanceVoice
         public readonly NetworkMember<string> PlayerId = new();
 
         /// <inheritdoc/>
-        /// <remarks>Declines every write, because only the server sets the id.</remarks>
-        public MemberWriteAction ValidateMemberWrite(NetworkMember<string> networkMember, string proposedValue, Connection writingClientConnection) => MemberWriteAction.Decline;
+        /// <remarks>Rejects every write, because only the server sets the id.</remarks>
+        public MemberWriteAction ValidateMemberWrite(NetworkMember<string> networkMember, string proposedValue, Connection writingClientConnection) => MemberWriteAction.Reject;
 
         /// <inheritdoc/>
         public override void OnMembersChanged(ulong memberFlags, MemberChangeDirection memberChangeDirection) => MembersChanged?.Invoke(memberFlags, memberChangeDirection);

@@ -34,15 +34,14 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         private DissonanceComms _comms;
 
         /// <summary>
-        /// Finds the player and the session's comms, hides the icon, then listens to every player already in the session and
-        /// to those who join.
+        /// Finds the player and the session's comms, hides the icon, then listens to every player already in the session and to those who join.
         /// </summary>
         private void Awake()
         {
             if (_player == null)
                 _player = GetComponentInParent<NucleusDissonancePlayer>();
 
-            if (_player == null || _speakingIcon == null || NucleusUnity.BoundCoreManager is null || !NucleusCommsNetwork.TryGet(NucleusUnity.BoundCoreManager, out NucleusCommsNetwork nucleusCommsNetwork))
+            if (_player == null || _speakingIcon == null || NucleusUnity.CoreManager is null || !NucleusCommsNetwork.TryGet(NucleusUnity.CoreManager, out NucleusCommsNetwork nucleusCommsNetwork))
             {
                 Debug.LogError($"[{nameof(NucleusDemoSpeakingIndicator)}] on [{name}] needs a [{nameof(NucleusDissonancePlayer)}], a speaking icon, and a [{nameof(NucleusCommsNetwork)}] in the scene.");
                 enabled = false;

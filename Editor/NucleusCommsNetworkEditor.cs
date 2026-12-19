@@ -14,16 +14,23 @@ namespace Nucleus.Integrations.DissonanceVoice.Editor
     [CustomEditor(typeof(NucleusCommsNetwork))]
     public sealed class NucleusCommsNetworkEditor : BaseDissonnanceCommsNetworkEditor<NucleusCommsNetwork, NucleusVoiceServer, NucleusVoiceClient, NucleusVoicePeer, Unit, Unit>
     {
+        /// <summary>
+        /// The serialized property of the <c>_maximumPacketsPerSecond</c> field.
+        /// </summary>
+        /// <remarks>Found on the first draw, not in <c>OnEnable</c>, because the Dissonance editor this derives from can declare its own <c>OnEnable</c>, which one here would hide.</remarks>
+        private SerializedProperty _maximumPacketsPerSecondSerializedProperty;
+
         /// <inheritdoc/>
         public override void OnInspectorGUI()
         {
             base.OnInspectorGUI();
 
             serializedObject.Update();
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("_maximumPacketsPerSecond"));
+            _maximumPacketsPerSecondSerializedProperty ??= serializedObject.FindProperty("_maximumPacketsPerSecond");
+            EditorGUILayout.PropertyField(_maximumPacketsPerSecondSerializedProperty);
             serializedObject.ApplyModifiedProperties();
 
-            CoreManager coreManager = NucleusUnity.BoundCoreManager;
+            CoreManager coreManager = NucleusUnity.CoreManager;
 
             if (!Application.isPlaying || coreManager is null)
                 return;

@@ -25,29 +25,12 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
     public class NucleusDemoPanel : MonoBehaviour
     {
         /// <summary>
-        /// The text the address field starts with, which reaches a server on the same machine.
-        /// </summary>
-        private const string DefaultAddress = "127.0.0.1";
-        /// <summary>
-        /// The status shown before the first start.
-        /// </summary>
-        private const string StartStatusText = "Host, run a server, or join an address.";
-        /// <summary>
-        /// The lowest number the local player's demo name is given.
-        /// </summary>
-        private const int MinimumPlayerNumber = 100;
-        /// <summary>
-        /// One past the highest number the local player's demo name is given.
-        /// </summary>
-        private const int MaximumPlayerNumber = 1000;
-
-        /// <summary>
         /// The rows shown in the player list, one per player, reused as players come and go.
         /// </summary>
         private readonly List<NucleusDemoPlayerRow> _playerRows = new();
         /// <summary>
         /// The players who are speaking.
-        /// They are collected from events because <see cref="VoicePlayerState.IsSpeaking"/> is still false for a remote player when its started event is raised.
+        /// They are collected from events because <see cref="VoicePlayerState.IsSpeaking"/> is still <see langword="false"/> for a remote player when its started event is raised.
         /// </summary>
         private readonly HashSet<VoicePlayerState> _speakingPlayers = new();
 
@@ -169,7 +152,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         [Tooltip("Hidden row copied for each player.")]
         private NucleusDemoPlayerRow _playerRowTemplate;
         /// <summary>
-        /// The trigger whose activation the voice activation toggle switches, or null when the scene has no such toggle.
+        /// The trigger whose activation the voice activation toggle switches, or <see langword="null"/> when the scene has no such toggle.
         /// </summary>
         [SerializeField]
         [Tooltip("Optional. The push to talk trigger the voice activation toggle switches.")]
@@ -182,11 +165,28 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
         private Toggle _voiceActivationToggle;
 
         /// <summary>
+        /// The text the address field starts with, which reaches a server on the same machine.
+        /// </summary>
+        private const string DefaultAddress = "127.0.0.1";
+        /// <summary>
+        /// The status shown before the first start.
+        /// </summary>
+        private const string StartStatusText = "Host, run a server, or join an address.";
+        /// <summary>
+        /// The lowest number the local player's demo name is given.
+        /// </summary>
+        private const int MinimumPlayerNumber = 100;
+        /// <summary>
+        /// One past the highest number the local player's demo name is given.
+        /// </summary>
+        private const int MaximumPlayerNumber = 1000;
+
+        /// <summary>
         /// Checks the references, names the local player, wires the controls, and subscribes to Nucleus and Dissonance.
         /// </summary>
         private void Awake()
         {
-            if (_unityTransportManager == null || _synapseTransport == null || _nucleusCommsNetwork == null || _playerRowTemplate == null || NucleusUnity.BoundCoreManager is null)
+            if (_unityTransportManager == null || _synapseTransport == null || _nucleusCommsNetwork == null || _playerRowTemplate == null || NucleusUnity.CoreManager is null)
             {
                 Debug.LogError($"[{nameof(NucleusDemoPanel)}] needs its references set and a bound CoreManager.");
                 enabled = false;
@@ -216,7 +216,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
                 _voiceActivationToggle.onValueChanged.AddListener(OnVoiceActivationToggled);
             }
 
-            _transportManager = NucleusUnity.BoundCoreManager.TransportManager;
+            _transportManager = NucleusUnity.CoreManager.TransportManager;
             _transportManager.ConnectionLocalStateChanged += OnConnectionLocalStateChanged;
             _nucleusCommsNetwork.ModeChanged += OnModeChanged;
             _comms.OnPlayerJoinedSession += OnPlayerJoinedSession;
@@ -384,7 +384,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
             if (!_isStarted)
                 return;
 
-            if (connectionStateChange.Invoker is Invoker.Server)
+            if (connectionStateChange.NetworkRole is NetworkRole.Server)
             {
                 if (connectionStateChange.Connection.LocalState is LocalConnectionState.Disconnected)
                     Leave("The server stopped. Is the port in use?");
@@ -392,7 +392,7 @@ namespace Nucleus.Integrations.DissonanceVoice.Samples.Demo
                 return;
             }
 
-            if (_isServer || connectionStateChange.Invoker is not Invoker.Client)
+            if (_isServer || connectionStateChange.NetworkRole is not NetworkRole.Client)
                 return;
 
             switch (connectionStateChange.Connection.LocalState)

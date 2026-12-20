@@ -239,7 +239,7 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// Finds the session, subscribes to its events and registers this network for players to find.
         /// </summary>
         /// <remarks>
-        /// The Unity integration binds the CoreManager before ordinary components wake, so a <see langword="null"/> here means the scene has none.
+        /// A UnityCoreManager sets <see cref="NucleusUnity.CoreManager"/> as it wakes, before ordinary components, so a <see langword="null"/> here means the scene has none.
         /// </remarks>
         private void Awake()
         {
@@ -249,7 +249,7 @@ namespace Nucleus.Integrations.DissonanceVoice
 
             if (_coreManager is null)
             {
-                Debug.LogError($"[{nameof(NucleusCommsNetwork)}] found no bound CoreManager; the scene needs a [{nameof(UnityCoreManager)}].");
+                Debug.LogError($"[{nameof(NucleusCommsNetwork)}] found no CoreManager; the scene needs a [{nameof(UnityCoreManager)}].");
                 enabled = false;
 
                 return;

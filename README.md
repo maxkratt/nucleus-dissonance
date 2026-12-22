@@ -33,7 +33,7 @@ Turn on **Run In Background** in Project Settings > Player, or Dissonance logs a
 
 ## Push to talk
 
-Dissonance's own push to talk reads the legacy input manager, which throws in a project set to the Input System only. Use `NucleusPushToTalkTrigger` in place of `VoiceBroadcastTrigger` and choose its Push To Talk Key. The key is ignored while a uGUI or TextMesh Pro text field has focus. To read an input action or another UI, subclass it and override `IsTalkHeld` or `IsTyping`.
+Dissonance's own push to talk reads the legacy input manager, which throws in a project set to the Input System only. Use `NucleusPushToTalkTrigger` in place of `VoiceBroadcastTrigger` and choose its Push To Talk Key. The key is ignored while a uGUI or TextMesh Pro text field has focus. To read an input action or another UI, subclass it and override `IsPushToTalkHeld` or `IsTyping`.
 
 ## How it works
 

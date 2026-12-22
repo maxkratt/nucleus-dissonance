@@ -41,7 +41,7 @@ Confirm any API against the package source (`Packages/com.maxkratt.nucleus.disso
 
 - **No mode change at all**: `NucleusCommsNetwork` is disabled (no bound CoreManager) or `NUCLEUS_DISSONANCE` is missing.
 - **Players listed but no 3D placement**: the player prefab lacks `NucleusDissonancePlayer`, the remote player is outside this client's interest (no object), or the comms network spawned after the player (an error is logged).
-- **Push to talk throws** `InvalidOperationException` in an Input-System-only project: Dissonance's `VoiceBroadcastTrigger` reads `Input.GetAxis`. Use `NucleusPushToTalkTrigger`, which reads `PushToTalkKey` through the Input System. Override `IsTalkHeld` for an input action and `IsTyping` for a UI other than uGUI or TextMesh Pro.
+- **Push to talk throws** `InvalidOperationException` in an Input-System-only project: Dissonance's `VoiceBroadcastTrigger` reads `Input.GetAxis`. Use `NucleusPushToTalkTrigger`, which reads `PushToTalkKey` through the Input System. Override `IsPushToTalkHeld` for an input action and `IsTyping` for a UI other than uGUI or TextMesh Pro.
 - **Collider-triggered rooms never activate**: the trigger box needs a rigidbody (kinematic is fine) or the player collider does, and that collider must sit on the same GameObject as `NucleusDissonancePlayer`, since Dissonance looks the player up with `GetComponent<IDissonancePlayer>` on the collider it touched.
 - **Voice drops when the window loses focus**: Run In Background is off.
 

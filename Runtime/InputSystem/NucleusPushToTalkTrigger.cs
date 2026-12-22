@@ -42,14 +42,14 @@ namespace Nucleus.Integrations.DissonanceVoice
             if (Mode is not CommActivationMode.PushToTalk)
                 return base.IsUserActivated();
 
-            return IsTalkHeld() && !IsTyping();
+            return IsPushToTalkHeld() && !IsTyping();
         }
 
         /// <summary>
         /// Returns whether the player is holding the push to talk control. Override it to read something other than <see cref="PushToTalkKey"/>.
         /// </summary>
         /// <returns>True while the control is held.</returns>
-        protected virtual bool IsTalkHeld()
+        protected virtual bool IsPushToTalkHeld()
         {
             Keyboard keyboard = Keyboard.current;
 

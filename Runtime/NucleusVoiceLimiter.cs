@@ -30,17 +30,17 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// <param name="connectionId">The id of the connection that sent the packet.</param>
         /// <param name="packetBytes">The size of the packet in bytes.</param>
         /// <param name="maximumPacketsPerSecond">The most packets to accept in a second, or <see cref="UnsetLimit"/> for no limit.</param>
-        /// <param name="currentTime">The current time in seconds.</param>
+        /// <param name="nowSeconds">The current time in seconds.</param>
         /// <param name="isFirstRefusal">True when this is the first packet refused from the connection.</param>
         /// <returns>True when the packet is within the limits.</returns>
-        public bool TryAccept(uint connectionId, int packetBytes, int maximumPacketsPerSecond, double currentTime, out bool isFirstRefusal)
+        public bool TryAccept(uint connectionId, int packetBytes, int maximumPacketsPerSecond, double nowSeconds, out bool isFirstRefusal)
         {
             if (!_windows.TryGetValue(connectionId, out Window window))
-                window.StartTime = currentTime;
+                window.StartTime = nowSeconds;
 
-            if (currentTime - window.StartTime >= 1d)
+            if (nowSeconds - window.StartTime >= 1d)
             {
-                window.StartTime = currentTime;
+                window.StartTime = nowSeconds;
                 window.PacketCount = 0;
             }
 

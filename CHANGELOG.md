@@ -1,6 +1,9 @@
 # Changelog
 
 ## Nucleus Dissonance 0.3.1
+
+- Moved the developer AI skill to `Skills/nucleus-dissonance` so both Package Manager and .unitypackage installs include it.
+- Rename overrides of `IsTalkHeld` to `IsPushToTalkHeld` in subclasses of `NucleusPushToTalkTrigger`.
 - Requires Nucleus 0.8.0, and follows its renames: `NucleusUnity.CoreManager`, `NetworkRole` and `MemberWriteAction.Reject`.
 
 ## Nucleus Dissonance 0.3.0

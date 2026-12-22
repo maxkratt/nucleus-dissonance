@@ -17,11 +17,15 @@ Import [Nucleus](https://nucleus-networking.com/) and Dissonance Voice Chat firs
   https://github.com/maxkratt/nucleus-dissonance.git
   ```
   Append `#v0.x.y` to the URL for a specific version. The Demo sample is in the package's Samples tab.
-- Or download `Nucleus-Dissonance-<version>.unitypackage` from [Releases](https://github.com/maxkratt/nucleus-dissonance/releases) and import it. It installs to `Assets/Dissonance/Integrations/Nucleus`, where Dissonance's integration window finds it. The demo is in its `Demo` folder. The tests and the agent skill are left out.
+- Or download `Nucleus-Dissonance-<version>.unitypackage` from [Releases](https://github.com/maxkratt/nucleus-dissonance/releases) and import it. It installs to `Assets/Dissonance/Integrations/Nucleus`, where Dissonance's integration window finds it. The demo is in its `Demo` folder. Tests are excluded.
 
 Don't install both, since they share asset GUIDs and assembly names.
 
 The package compiles to nothing until Dissonance is imported. An editor script adds the `NUCLEUS_DISSONANCE` scripting define when it finds the `DissonanceVoip` assembly and removes it when the assembly is gone, and all the other code needs that define.
+
+## Developer AI skill
+
+Both installation methods include [Skills/nucleus-dissonance](Skills/nucleus-dissonance/SKILL.md). Copy the `nucleus-dissonance` folder into your project's AI skills directory, omitting Unity `.meta` files. Update it with this add-on.
 
 ## Quick start
 

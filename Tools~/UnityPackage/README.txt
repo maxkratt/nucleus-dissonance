@@ -5,7 +5,8 @@ Runs Dissonance voice chat over Nucleus messages, on the session's own transport
 client or dedicated server when the Nucleus session does, and stops when it stops. All voice is relayed through the
 server; there is no peer to peer.
 
-Requirements: Unity 6.5 (6000.5) or newer, Nucleus 0.6.0 or newer, Dissonance 9.0.9 or newer.
+Requirements: Unity 6.5 (6000.5) or newer, Nucleus 0.8.0 or newer, Dissonance 9.0.9 or newer.
+Developer AI skill in Skills/nucleus-dissonance/SKILL.md. Copy the skill folder without Unity .meta files.
 Full documentation: https://github.com/maxkratt/nucleus-dissonance
 
 

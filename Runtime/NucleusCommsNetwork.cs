@@ -89,7 +89,7 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// The connection id of this peer's own client, or <see cref="Connection.UnsetId"/> when it has none.
         /// </summary>
         /// <remarks>On a host, packets for this id go through the loopback.</remarks>
-        private uint _hostClientConnectionId = Connection.UnsetId;
+        private uint _localClientConnectionId = Connection.UnsetId;
         /// <summary>
         /// The limits on what each client sends this server.
         /// </summary>
@@ -155,7 +155,7 @@ namespace Nucleus.Integrations.DissonanceVoice
         /// </remarks>
         internal void SendToPeer(NucleusVoicePeer nucleusVoicePeer, Channel channel, ArraySegment<byte> packet)
         {
-            if (Mode is NetworkMode.Host && nucleusVoicePeer.ConnectionId == _hostClientConnectionId)
+            if (Mode is NetworkMode.Host && nucleusVoicePeer.ConnectionId == _localClientConnectionId)
             {
                 Loopback.EnqueueToClient(packet);
 
@@ -388,7 +388,7 @@ namespace Nucleus.Integrations.DissonanceVoice
             if (isClientStarted && localClientConnection is null)
                 _transportManager.TryGetLocalClientConnection(out localClientConnection);
 
-            _hostClientConnectionId = isClientStarted && localClientConnection is not null ? localClientConnection.Id : Connection.UnsetId;
+            _localClientConnectionId = isClientStarted && localClientConnection is not null ? localClientConnection.Id : Connection.UnsetId;
 
             bool isLocalClientConnecting = !isClientStarted && _transportManager.TryGetLocalClientConnection(out Connection pendingConnection) && pendingConnection.LocalState is LocalConnectionState.Connecting or LocalConnectionState.Connected;
             NetworkMode? resolvedMode = NucleusVoiceRoles.Resolve(isServerStarted, isClientStarted, isLocalClientConnecting);

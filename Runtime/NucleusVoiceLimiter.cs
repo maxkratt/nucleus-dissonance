@@ -36,11 +36,11 @@ namespace Nucleus.Integrations.DissonanceVoice
         public bool TryAccept(uint connectionId, int packetBytes, int maximumPacketsPerSecond, double nowSeconds, out bool isFirstRefusal)
         {
             if (!_windows.TryGetValue(connectionId, out Window window))
-                window.StartTime = nowSeconds;
+                window.StartSeconds = nowSeconds;
 
-            if (nowSeconds - window.StartTime >= 1d)
+            if (nowSeconds - window.StartSeconds >= 1d)
             {
-                window.StartTime = nowSeconds;
+                window.StartSeconds = nowSeconds;
                 window.PacketCount = 0;
             }
 
@@ -71,7 +71,7 @@ namespace Nucleus.Integrations.DissonanceVoice
             /// <summary>
             /// When the window started, in seconds.
             /// </summary>
-            public double StartTime;
+            public double StartSeconds;
             /// <summary>
             /// The packets received since the window started.
             /// </summary>
